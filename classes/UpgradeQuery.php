@@ -433,13 +433,13 @@ class UpgradeQuery extends InstallQuery {
     $this->exec("UPDATE " . $prfx . 'settings SET version = "' . OBIB_LATEST_DB_VERSION . '"');
     $this->exec('ALTER TABLE ' . $prfx . 'settings '
                     . 'ADD login_attempts INT(2) NOT NULL AFTER html_lang_attr ');
-    $this->exec('UPDATE ' . $prfx . 'settings SET login_attempts = ' . $settings["loginAttempts"]);
+    $this->exec($this->mkSQL('UPDATE ' . $prfx . 'settings SET login_attempts = %N', $settings["loginAttempts"]));
     $this->exec('ALTER TABLE ' . $prfx . 'settings '
                     . 'ADD pwd_timeout INT(2) NOT NULL AFTER login_attempts ');
-    $this->exec('UPDATE ' . $prfx . 'settings SET pwd_timeout = ' . $settings["pwdTimeout"]);
+    $this->exec($this->mkSQL('UPDATE ' . $prfx . 'settings SET pwd_timeout = %N', $settings["pwdTimeout"]));
     $this->exec('ALTER TABLE ' . $prfx . 'settings '
                     . 'ADD mbraccount_online CHAR(1) ');
-    $this->exec('UPDATE ' . $prfx . 'settings SET mbraccount_online = "' . $settings["mbrAccountOnline"] . '"');
+    $this->exec($this->mkSQL('UPDATE ' . $prfx . 'settings SET mbraccount_online = %Q', $settings["mbrAccountOnline"]));
     $mbrfieldsdm = $this->exec("SELECT * FROM " . $prfx . "member_fields_dm WHERE code = 'secret' ");
     if ($mbrfieldsdm == TRUE) {
         $mbrSecretCodes = $this->exec("SELECT * FROM member_fields WHERE code = 'secret'");
@@ -465,10 +465,13 @@ class UpgradeQuery extends InstallQuery {
     $locale = $this->select1('SELECT locale FROM ' . $prfx . 'settings');
     $this->executeSqlFile('../locale/' . $locale['locale'] . '/sql/0.8.1/domain/mail_settings.sql', $prfx);
     $this->executeSqlFile('../locale/' . $locale['locale'] . '/sql/0.8.1/domain/mail_messages.sql', $prfx);
-    $this->exec("UPDATE " . $prfx . "mail_settings SET pwd_forgotten_settings = " . $settings["pwdForgottenSettings"] 
-                . ", pwd_forgotten_code_duration = " . $settings["pwdForgottenCodeDuration"]);
-    $this->exec("UPDATE " . $prfx . "mail_messages SET mail_from_mail = '" . $settings["mailFromMail"] 
-                . "', mail_from_name = '" . $settings["mailFromName"] . "' WHERE id < 3");
+    // Values from the upgrade form are escaped with mkSQL (before: SQL injection)
+    $this->exec($this->mkSQL("UPDATE " . $prfx . "mail_settings SET pwd_forgotten_settings = %N"
+                . ", pwd_forgotten_code_duration = %N",
+                $settings["pwdForgottenSettings"], $settings["pwdForgottenCodeDuration"]));
+    $this->exec($this->mkSQL("UPDATE " . $prfx . "mail_messages SET mail_from_mail = %Q"
+                . ", mail_from_name = %Q WHERE id < 3",
+                $settings["mailFromMail"], $settings["mailFromName"]));
     
     $notices = array();
     return array($notices, NULL);
