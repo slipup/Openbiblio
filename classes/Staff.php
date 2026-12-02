@@ -527,11 +527,7 @@ class Staff
     *****************************************************************************
     */
     function createURLPwdCode($staff, $passwordCode) {
-        if ($staff->getTypeOfPwdCreation() == TRUE) {
-            $url_passwordcode = obibBaseUrl('/admin/staff_new.php');
-        } else {
-            $url_passwordcode = obibBaseUrl('/admin/staff_pwd_forget.php');
-        }
+        $url_passwordcode = obibBaseUrl();
         $url_passwordcode .= "/admin/staff_pwd_newset_form.php?username=" . $staff->getUsername() . "&code=". $passwordCode;
         
         return $url_passwordcode;

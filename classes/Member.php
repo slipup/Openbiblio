@@ -362,11 +362,7 @@ class Member {
   *****************************************************************************
   */
   function createURLPwdCode($mbr, $passwordCode) {
-        if ($mbr->getFileSource() == 'mbr_new_form') {
-            $url_passwordcode = obibBaseUrl('/circ/mbr_new.php');
-        } else {
-            $url_passwordcode = obibBaseUrl('/opac/mbr_pwd_forget.php');
-        }
+        $url_passwordcode = obibBaseUrl();
         $url_passwordcode .= "/opac/mbr_pwd_newset_form.php?mbrid=" . $mbr->getMbrid() . "&code=". $passwordCode;
 
         return $url_passwordcode;

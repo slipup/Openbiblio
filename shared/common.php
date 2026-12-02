@@ -98,37 +98,18 @@ function mkPostVars()
  * slash, e.g. "https://www.example.org/openbiblio". It is used for links in
  * e-mails (e.g. password forgotten).
  *
- * If OBIB_BASE_URL is set in database_constants.php, that value is used.
- * This is the safe way: the host name sent by the browser (HTTP_HOST) can be
- * chosen freely by an attacker, so a password-reset link could otherwise
- * point to the attacker's server.
+ * The value always comes from OBIB_BASE_URL in database_constants.php and
+ * never from the request: the host name sent by the browser (HTTP_HOST) can
+ * be chosen freely by an attacker, so a password-reset link could otherwise
+ * point to the attacker's server. OBIB_BASE_URL is checked below, the
+ * application does not start without it.
  *
- * Without OBIB_BASE_URL the URL is built from the request as before (for
- * compatibility with existing installations), but the host name is at least
- * checked for invalid characters.
- *
- * @param string $scriptPath path of the calling script below the base dir,
- *                           e.g. '/opac/mbr_pwd_forget.php'
  * @return string base URL
  ****************************************************************************
  */
-function obibBaseUrl($scriptPath)
+function obibBaseUrl()
 {
-    if (defined('OBIB_BASE_URL') && OBIB_BASE_URL != '') {
-        return rtrim(OBIB_BASE_URL, '/');
-    }
-    if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != '' && strtolower($_SERVER['HTTPS']) != 'off') {
-        $scheme = 'https://';
-    } else {
-        $scheme = 'http://';
-    }
-    $host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
-    if (!preg_match('/^[A-Za-z0-9.-]+(:[0-9]{1,5})?$/', $host) && !preg_match('/^\[[0-9A-Fa-f:.]+\](:[0-9]{1,5})?$/', $host)) {
-        $host = isset($_SERVER['SERVER_NAME']) ? $_SERVER['SERVER_NAME'] : 'localhost';
-    }
-    $path = isset($_SERVER['PHP_SELF']) ? $_SERVER['PHP_SELF'] : '';
-    $path = str_replace($scriptPath, '', $path);
-    return $scheme . $host . $path;
+    return rtrim(OBIB_BASE_URL, '/');
 }
 
 # Compatibility
@@ -166,6 +147,33 @@ $pages = array(
 );
 
 require_once('../database_constants.php');
+
+/****************************************************************************
+ * OBIB_BASE_URL must be set in database_constants.php (address of this
+ * installation, e.g. "https://www.example.org/openbiblio"). Without it,
+ * links in e-mails could be redirected to a foreign server, so the
+ * application stops with a hint. Install and update pages still work.
+ ****************************************************************************
+ */
+if (!isset($doing_install) or !$doing_install) {
+    if (!defined('OBIB_BASE_URL') or !preg_match('/^https?:\/\/[^\/\s?#]+/i', OBIB_BASE_URL)) {
+        header('HTTP/1.1 503 Service Unavailable');
+        header('Content-Type: text/html; charset=utf-8');
+        echo "<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>OpenBiblio</title></head><body>\n";
+        echo "<h1>OpenBiblio: Konfiguration unvollst&auml;ndig</h1>\n";
+        echo "<p>Bitte tragen Sie in der Datei <code>database_constants.php</code> die Adresse dieser "
+            . "Installation ein, zum Beispiel:</p>\n";
+        echo "<pre>define(\"OBIB_BASE_URL\", \"https://www.meine-bibliothek.de/openbiblio\");</pre>\n";
+        echo "<p>Die Adresse muss mit http:// oder https:// beginnen. Sie wird f&uuml;r die Links in "
+            . "E-Mails (z.&nbsp;B. &bdquo;Passwort vergessen&ldquo;) ben&ouml;tigt.</p>\n";
+        echo "<hr>\n<h1>OpenBiblio: configuration incomplete</h1>\n";
+        echo "<p>Please set the address of this installation in <code>database_constants.php</code>, "
+            . "e.g. <code>define(\"OBIB_BASE_URL\", \"https://www.example.org/openbiblio\");</code> "
+            . "It must start with http:// or https:// and is used for links in e-mails.</p>\n";
+        echo "</body></html>";
+        exit();
+    }
+}
 require_once('../shared/global_constants.php');
 require_once('../classes/Error.php');
 require_once('../classes/DBError.php');
