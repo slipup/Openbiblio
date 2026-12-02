@@ -93,6 +93,44 @@ function mkPostVars()
     return _mkPostVars($_REQUEST, NULL);
 }
 
+/****************************************************************************
+ * Returns the base URL of this OpenBiblio installation without a trailing
+ * slash, e.g. "https://www.example.org/openbiblio". It is used for links in
+ * e-mails (e.g. password forgotten).
+ *
+ * If OBIB_BASE_URL is set in database_constants.php, that value is used.
+ * This is the safe way: the host name sent by the browser (HTTP_HOST) can be
+ * chosen freely by an attacker, so a password-reset link could otherwise
+ * point to the attacker's server.
+ *
+ * Without OBIB_BASE_URL the URL is built from the request as before (for
+ * compatibility with existing installations), but the host name is at least
+ * checked for invalid characters.
+ *
+ * @param string $scriptPath path of the calling script below the base dir,
+ *                           e.g. '/opac/mbr_pwd_forget.php'
+ * @return string base URL
+ ****************************************************************************
+ */
+function obibBaseUrl($scriptPath)
+{
+    if (defined('OBIB_BASE_URL') && OBIB_BASE_URL != '') {
+        return rtrim(OBIB_BASE_URL, '/');
+    }
+    if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != '' && strtolower($_SERVER['HTTPS']) != 'off') {
+        $scheme = 'https://';
+    } else {
+        $scheme = 'http://';
+    }
+    $host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
+    if (!preg_match('/^[A-Za-z0-9.-]+(:[0-9]{1,5})?$/', $host) && !preg_match('/^\[[0-9A-Fa-f:.]+\](:[0-9]{1,5})?$/', $host)) {
+        $host = isset($_SERVER['SERVER_NAME']) ? $_SERVER['SERVER_NAME'] : 'localhost';
+    }
+    $path = isset($_SERVER['PHP_SELF']) ? $_SERVER['PHP_SELF'] : '';
+    $path = str_replace($scriptPath, '', $path);
+    return $scheme . $host . $path;
+}
+
 # Compatibility
 $phpver = explode('.', PHP_VERSION);
 if ($phpver[0] >= 5 || ($phpver[0] == 4 && $phpver[1] >= 3)) {
