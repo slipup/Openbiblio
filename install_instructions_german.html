@@ -319,7 +319,13 @@ mysql> <b>show databases;</b>
 				(befindet sich im Hauptverzeichniss von openbiblio) mit einem
 				Texteditor ihrer Wahl. Ändern sie den Username und das Passwort auf
 				den neu erstellten MySQL-Benutzer und dessen Passwort (den sie im
-				vorigen Schritt erstellt haben).</li>
+				vorigen Schritt erstellt haben).<br />
+				<strong>Pflichtangabe:</strong> Tragen Sie bei OBIB_BASE_URL die
+				Adresse ein, unter der OpenBiblio erreichbar ist (ohne "/" am Ende),
+				z.&nbsp;B. <code>define("OBIB_BASE_URL", "https://www.meine-bibliothek.de/openbiblio");</code>
+				Sie wird für die Links in E-Mails (z.&nbsp;B. "Passwort vergessen")
+				verwendet. Ohne gültige Adresse (beginnt mit http:// oder https://)
+				zeigt OpenBiblio nur einen Hinweis an und startet nicht.</li>
             <li id="step13">Bearbeiten sie die Datei global_constants.php
 				(befindet sich im Verzeichnis shared von openbiblio) mit einem
 				Texteditor ihrer Wahl. Ändern sie folgende zwei Konstanten nach Ihrer Wahl:<br/>
@@ -405,6 +411,12 @@ mysql> <b>show databases;</b>
 			<li>Kopieren Sie die Datei database_constants.php aus dem
 				openbiblio-old Verzeichnis in das neue openbiblio-Verzeichnis, indem
 				Sie die Datei database_constants.php darin ersetzen.</li>
+			<li><strong>Neu (Pflicht):</strong> Ergänzen Sie in der kopierten
+				Datei database_constants.php die Adresse Ihrer Installation, falls
+				die Zeile noch fehlt, z.&nbsp;B.
+				<code>define("OBIB_BASE_URL", "https://www.meine-bibliothek.de/openbiblio");</code>
+				Ohne diese Zeile zeigt OpenBiblio nur einen Hinweis an und startet
+				nicht (siehe <a href="#step12">Schritt 12</a> der Installation).</li>
 			<li>Erstellen sie unbedingt ein Backup ihrer Datenbank. Lesen
 				Sie dazu die MySQL Dokumentation für eine Anleitung. (mysqldump
 				benutzen)</li>

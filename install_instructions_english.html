@@ -310,7 +310,13 @@ mysql> <b>show databases;</b>
 			<li id="step12">Edit the database_constants.php file (located in
 				the main openbiblio directory) with the text editor of your choice.
 				Change the username and password to match the new MySQL user and
-				password that you created in the previous steps.</li>
+				password that you created in the previous steps.<br />
+				<strong>Required:</strong> Set OBIB_BASE_URL to the address where
+				OpenBiblio can be reached (without trailing "/"), e.g.
+				<code>define("OBIB_BASE_URL", "https://www.example.org/openbiblio");</code>
+				It is used for links in e-mails (e.g. "password forgotten"). Without
+				a valid address (starting with http:// or https://) OpenBiblio only
+				shows a notice and does not start.</li>
                         <li id="step13">Edit the file global_constants.php (located in the shared directory of openbiblio) 
                                 with a text editor of your choice. Change the following two constants according to your choice:<br />
                                 --> OBIB_UPGRADE_KEY 
@@ -396,6 +402,12 @@ Translated with DeepL.com (free version)
 			<li>Copy the database_constants.php file from the openbiblio-old
 				directory into the new openbiblio directory, replacing the
 				database_constants.php file there.</li>
+			<li><strong>New (required):</strong> If the copied
+				database_constants.php does not contain it yet, add the address of
+				your installation, e.g.
+				<code>define("OBIB_BASE_URL", "https://www.example.org/openbiblio");</code>
+				Without this line OpenBiblio only shows a notice and does not start
+				(see <a href="#step12">step 12</a> of the installation).</li>
 			<li>Backup your database. See your MySQL documentation for
 				instructions. (use mysqldump)</li>
                         <li>The upgrade key, which is stored under the constant OBIB_UPGRADE_KEY 
