@@ -7,6 +7,7 @@
   $tab = 'admin';
   require_once("../shared/common.php"); 
   require_once("../classes/UpgradeQuery.php");
+  require_once("../install/installGuard.php");
   require_once ("../shared/read_settings.php");
   require_once ("../classes/Localize.php");
   $loc = new Localize(OBIB_LOCALE,$tab);
@@ -17,6 +18,18 @@
 <h1><?php echo $loc->getText('OpenBiblioUpgrade'); ?></h1>
 
 <?php
+
+  #************************************************************************************
+  #* The update itself also checks the upgrade key. Before, the key was only
+  #* checked in upgradeSettings.php, so update.php could be called directly
+  #* without the key.
+  #************************************************************************************
+  if (!obibUpgradeKeyValid(obibPostedUpgradeKey())) {
+    echo '<p><font class="error">Wrong upgrade key. / Falscher Upgrade-Schl&uuml;ssel.</font></p>';
+    echo '<p><a href="../install/index.php">Back / Zur&uuml;ck</a></p>';
+    include("../install/footer.php");
+    exit();
+  }
 
   if (OBIB_LATEST_DB_VERSION == '0.8.1') {
       $settings = $_POST;

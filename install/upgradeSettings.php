@@ -14,6 +14,7 @@
   require_once("../classes/Localize.php");
   $loc = new Localize(MAIN_LOCALE, $tab);
   require_once("../classes/UpgradeQuery.php"); //
+  require_once("../install/installGuard.php");
 
   if (count($_POST) == 0) {
     header("Location: ../install/index.php");
@@ -29,10 +30,8 @@
 <?php
 if ( OBIB_LATEST_DB_VERSION == '0.8.1') {
     // Query the upgrade key before the upgrade begins
-    if (isset($_POST["upgradekey"])) {
-        $upgradekey = $_POST["upgradekey"];
-    }
-    if ($upgradekey != OBIB_UPGRADE_KEY) {
+    $upgradekey = obibPostedUpgradeKey();
+    if (!obibUpgradeKeyValid($upgradekey)) {
         if ($_POST['upgrade'] == NULL) {
             $currentAttempts = 1;
         } else {
@@ -45,6 +44,8 @@ if ( OBIB_LATEST_DB_VERSION == '0.8.1') {
     }
     echo '<blockquote>';
     echo '<form name="updateSettings" method="POST" action="../install/update.php">';
+    // update.php checks the key again, so it is passed on
+    echo '<input type="hidden" name="upgradekey" value="' . H($upgradekey) . '">';
     echo '<font class="error">WARNING - Please back up your database before updating.</font>';
 ?>
     <div class="upgradeSettings">
