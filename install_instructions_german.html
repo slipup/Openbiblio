@@ -330,11 +330,17 @@ mysql> <b>show databases;</b>
 				(befindet sich im Verzeichnis shared von openbiblio) mit einem
 				Texteditor ihrer Wahl. Ändern sie folgende zwei Konstanten nach Ihrer Wahl:<br/>
                                 --> OBIB_UPGRADE_KEY<br />
-                                --> OBIB_PWD_FORGOTTEN_KEY</li>
+                                --> OBIB_PWD_FORGOTTEN_KEY<br />
+				<strong>Pflicht:</strong> OBIB_UPGRADE_KEY muss mindestens 12 Zeichen
+				lang sein und darf nicht "Your_own_Upgrade_Key" lauten. Sonst
+				verweigern Installation und Update den Dienst. Der Schlüssel wird
+				bei der Installation und bei jedem Update abgefragt.</li>
 			<li>Erstellen sie die OpenBiblio Tabellen. Um dies zu machen
 				führen Sie das Install-Skript aus, welches Sie mit <a
 				href="http://localhost/openbiblio/install/index.php">http://localhost/openbiblio/install/index.php</a>
-				aufrufen können. <br /></li>
+				aufrufen können. Dabei wird der Upgrade-Key (OBIB_UPGRADE_KEY)
+				abgefragt. Nach erfolgreicher Installation wird der Ordner install/
+				automatisch gesperrt (Datei install/install.lock).<br /></li>
 			<li><strong>Für die Sicherheit:</strong> Prüfen Sie, dass die
 				display_errors Einstellung in der php.ini ist 'Off', um zu
 				verhindern, dass ungeprüfte Informationen angezeigt werden.</li>
@@ -431,10 +437,17 @@ mysql> <b>show databases;</b>
 				der Adresse unterschiedlich. Wenn die Tabellen schon OK sind dann
 				meldet dies das Tool entsprechend zurück.
 			</li>
-			<li><strong>Für die Sicherheit:</strong> Das Verzeichniss openbiblio/install 
-                                kann komplett nach der Installation bzw. Update gelöscht werden. 
-                                Allerdings ist dies ab Version 0.8.1 nicht zwingend mehr notwendig, da
-                                der Aktualisierungsprozess über den Upgrade-Key abgesichert ist.</li>
+			<li><strong>Für die Sicherheit:</strong> Nach erfolgreicher
+				Installation bzw. erfolgreichem Update schreibt OpenBiblio die Datei
+				install/install.lock mit der Programmversion. Solange darin die
+				aktuelle Version steht, sind alle Install- und Update-Seiten
+				gesperrt. Wird später eine neue Version eingespielt (auch durch
+				Überkopieren), ist das Update automatisch wieder möglich. Um dieselbe
+				Version erneut zu installieren, löschen Sie install/install.lock
+				(z.&nbsp;B. per FTP). Kann die Datei nicht geschrieben werden (fehlende
+				Schreibrechte), erscheint ein Hinweis; löschen Sie dann den Ordner
+				openbiblio/install oder sperren Sie ihn. Zusätzliche Sicherheit bietet
+				es, den Ordner nach Installation bzw. Update ganz zu löschen.</li>
 			<li><strong>Für die Sicherheit:</strong> Prüfen Sie, dass die
 				display_errors Einstellung in der php.ini ist 'Off' um zu
 				verhindern, dass ungeprüfte Informationen angezeigt werden.</li>

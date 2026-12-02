@@ -320,10 +320,17 @@ mysql> <b>show databases;</b>
                         <li id="step13">Edit the file global_constants.php (located in the shared directory of openbiblio) 
                                 with a text editor of your choice. Change the following two constants according to your choice:<br />
                                 --> OBIB_UPGRADE_KEY 
-                                --> OBIB_PWD_FORGOTTEN_KEY</li>
+                                --> OBIB_PWD_FORGOTTEN_KEY<br />
+				<strong>Required:</strong> OBIB_UPGRADE_KEY must have at least 12
+				characters and must not be "Your_own_Upgrade_Key", otherwise install
+				and update are refused. The key is asked for during the install and
+				every update.</li>
 			<li>Create the OpenBiblio database tables. To do this run the
 				install php script located at <a
-				href="http://localhost/openbiblio/install/index.php">http://localhost/openbiblio/install/index.php</a>.</li>
+				href="http://localhost/openbiblio/install/index.php">http://localhost/openbiblio/install/index.php</a>.
+				The upgrade key (OBIB_UPGRADE_KEY) is asked for. After a successful
+				install the directory install/ is locked automatically (file
+				install/install.lock).</li>
 			<li><strong>For security:</strong> Verify that the
 				display_errors setting in php.ini is 'Off' to prevent unintended
 				information disclosure.</li>
@@ -420,11 +427,16 @@ Translated with DeepL.com (free version)
 				address will be different. IIf the tables are already OK then
 				the tool reports this back accordingly.
 			</li>
-			<li><strong>For security:</strong> The directory openbiblio/install directory 
-                                can be deleted completely after the installation or update. 
-                                However, this is no longer necessary from version 0.8.1, 
-                                as the update process is the update process is secured via the 
-                                upgrade key.</li>
+			<li><strong>For security:</strong> After a successful install or
+				update OpenBiblio writes the file install/install.lock containing the
+				program version. As long as it contains the current version, all
+				install and update pages are locked. When a new version is installed
+				later (also by copying it over the old one), the update is possible
+				again automatically. To install the same version again, delete
+				install/install.lock (e.g. via FTP). If the file cannot be written
+				(missing write permissions), a notice is shown; then delete or
+				protect the directory openbiblio/install. For additional security you
+				can delete the directory completely after install or update.</li>
 			<li><strong>For security:</strong> Verify that the
 				display_errors setting in php.ini is 'Off' to prevent unintended
 				information disclosure.</li>
