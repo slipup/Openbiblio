@@ -28,6 +28,7 @@
   }
   
   include("../install/header.php");
+  obibStopIfInstallLocked();
 ?>
 <br>
 <h1>OpenBiblio Installation:</h1>
@@ -94,7 +95,9 @@
 OpenBiblio tables have been created successfully!<br>
 OpenBiblio database version: <?php echo H($version);?><br>
 <a href="../home/index.php">start using OpenBiblio</a>
-  <?php } ?>
+  <?php
+    obibInstallLockAndReport();
+  } ?>
 
 
 <?php include("../install/footer.php"); ?>

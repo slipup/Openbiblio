@@ -13,6 +13,7 @@
   $loc = new Localize(OBIB_LOCALE,$tab);
 
   include("../install/header.php");
+  obibStopIfInstallLocked();
 ?>
 <br>
 <h1><?php echo $loc->getText('OpenBiblioUpgrade'); ?></h1>
@@ -56,6 +57,7 @@
   $upgradeQ->close();
 
   echo '<p class="goodNews">' . $loc->getText('UpdateSuccessfully') . '</p><br>';
+  obibInstallLockAndReport();
   if (!empty($notices)) {
     echo '<h2>NOTICE:</h2>';
     echo '<ul>';

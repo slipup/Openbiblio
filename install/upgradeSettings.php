@@ -22,6 +22,7 @@
   }
   
   include("../install/header.php");
+  obibStopIfInstallLocked();
 
 ?>
 <br>

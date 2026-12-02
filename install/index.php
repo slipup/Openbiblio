@@ -19,6 +19,8 @@ if (! $error) {
 }
 
 include ("../install/header.php");
+// Locked after a completed install/update (install/install.lock)
+obibStopIfInstallLocked();
 // 0.7: CircQuery uses PHP to determine current time, other scripts use MySQL
 $link = (new QueryAny())->db();
 $my_date = implode($link->fetch_row($link->query('select sysdate();')));
@@ -93,6 +95,8 @@ for more details.
         echo '<p class="goodNews">' . $loc->getText("DBConnection") . '<br />';
 ?>
         <p class="info"><?php echo $loc->getText('OpenbiblioUpToDate'); ?></p>
+<?php   // Database is up to date: lock the install directory for this version
+        obibInstallLockAndReport(); ?>
 
         <font class="error"><?php echo $loc->getText('NoActionRequired'); ?></font><br>
         <br><br>

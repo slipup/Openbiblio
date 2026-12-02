@@ -5,3 +5,6 @@
 .settings
 .database_constants.php
 database_constants.php
+
+# Lock file written after install/update
+install/install.lock
