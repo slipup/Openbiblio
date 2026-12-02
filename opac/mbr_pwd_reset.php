@@ -28,10 +28,16 @@
   #****************************************************************************
   #*  Validate data
   #****************************************************************************
-  $mbrid = $_POST["mbrid"];
+  # Always use the mbrid of the logged in member, never the one from the form,
+  # so that only the own password can be changed.
+  if (isset($_SESSION["mbrid"]) and $_SESSION["mbrid"] != "") {
+    $mbrid = $_SESSION["mbrid"];
+  } else {
+    $mbrid = $_POST["mbrid"];
+  }
 
   $mbr = new Member();
-  $mbr->setMbrid($_POST["mbrid"]);
+  $mbr->setMbrid($mbrid);
   $mbr->setPwd($_POST["pwd"]);
   $_POST["pwd"] = $mbr->getPwd();
   $mbr->setPwdRepeat($_POST["pwdRepeat"]);

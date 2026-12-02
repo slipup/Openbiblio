@@ -39,10 +39,35 @@ if (! OBIB_DEMO_FLG) {
         header("Location: ../opac/loginform.php");
         exit();
     }
-    if (($_SESSION["mbrid"] != @$_GET["mbrid"]) and ($_SESSION["mbrid"] != trim(@$_POST["mbrid"]))) {
+    # ****************************************************************************
+    # * The member may only access his own account.
+    # * Every mbrid that is passed in (GET and/or POST) must belong to the
+    # * logged in member. Before, it was enough if only ONE of them matched,
+    # * so a member could send his own mbrid in the URL and a foreign mbrid
+    # * in the form and e.g. change the password of another member.
+    # ****************************************************************************
+    $sessMbrid = trim((string) $_SESSION["mbrid"]);
+    $getMbridOk = false;
+    $postMbridOk = false;
+    if (isset($_GET["mbrid"])) {
+        if (is_array($_GET["mbrid"]) or trim((string) $_GET["mbrid"]) !== $sessMbrid) {
+            header("Location: ../opac/loginform.php");
+            exit();
+        }
+        $getMbridOk = true;
+    }
+    if (isset($_POST["mbrid"])) {
+        if (is_array($_POST["mbrid"]) or trim((string) $_POST["mbrid"]) !== $sessMbrid) {
+            header("Location: ../opac/loginform.php");
+            exit();
+        }
+        $postMbridOk = true;
+    }
+    if (! $getMbridOk and ! $postMbridOk) {
         header("Location: ../opac/loginform.php");
         exit();
     }
+    unset($sessMbrid, $getMbridOk, $postMbridOk);
 }
 
 # ****************************************************************************
