@@ -15,6 +15,9 @@
 #* used in the following files
 #* - install/index.php
 #* - install/upgradeSettings.php
+#* - install/install.php, install/update.php
+#* REQUIRED: at least 12 characters and not "Your_own_Upgrade_Key",
+#* otherwise install and update are refused.
 define("OBIB_UPGRADE_KEY", "Your_own_Upgrade_Key");
 
 #* OBIB_PWD_FORGOTTEN_KEY is the last key which is used if there are no other ways 

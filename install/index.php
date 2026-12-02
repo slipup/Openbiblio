@@ -8,6 +8,7 @@ require_once ("../shared/common.php");
 
 require_once ("../classes/InstallQuery.php");
 require_once ("../classes/Settings.php");
+require_once ("../install/installGuard.php");
 
 $installQ = new InstallQuery();
 $version = NULL;
@@ -48,6 +49,13 @@ Current date and time (YYYY-MM-DD HH:MM:SS):
 <div class="content">
 <h1>OpenBiblio <?php echo H(OBIB_CODE_VERSION); ?> Installation</h1>
 <?php
+if (obibUpgradeKeyIsWeak()) {
+    // Install and update need an own upgrade key, see install/installGuard.php
+    obibShowWeakKeyHint();
+    echo '</div>';
+    include ("../install/footer.php");
+    exit();
+}
 if ($error) {
     ?>
     The connection to the database failed with the following error.

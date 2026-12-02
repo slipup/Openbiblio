@@ -31,12 +31,38 @@ function obibKeyEquals($known, $given)
 }
 
 /**********************************************************************************
+ * Returns true if OBIB_UPGRADE_KEY is missing, shorter than 12 characters or
+ * still the default value from the distribution. Such a key is known to
+ * everybody (or easy to guess), so install and update are refused.
+ **********************************************************************************/
+function obibUpgradeKeyIsWeak()
+{
+    if (!defined('OBIB_UPGRADE_KEY')) {
+        return true;
+    }
+    $key = (string) OBIB_UPGRADE_KEY;
+    return strlen($key) < 12 || $key == 'Your_own_Upgrade_Key';
+}
+
+/**********************************************************************************
+ * Prints a notice that OBIB_UPGRADE_KEY has to be set.
+ **********************************************************************************/
+function obibShowWeakKeyHint()
+{
+    echo '<p><font class="error">Please set your own upgrade key first. / '
+       . 'Bitte zuerst einen eigenen Upgrade-Schl&uuml;ssel festlegen.</font></p>';
+    echo '<p>In shared/global_constants.php: <code>define("OBIB_UPGRADE_KEY", "...");</code><br>'
+       . 'At least 12 characters, not "Your_own_Upgrade_Key". / '
+       . 'Mindestens 12 Zeichen, nicht "Your_own_Upgrade_Key".</p>';
+}
+
+/**********************************************************************************
  * Returns true if $given matches OBIB_UPGRADE_KEY
  * (set in shared/global_constants.php).
  **********************************************************************************/
 function obibUpgradeKeyValid($given)
 {
-    if (!defined('OBIB_UPGRADE_KEY') || is_array($given)) {
+    if (obibUpgradeKeyIsWeak() || is_array($given)) {
         return false;
     }
     return obibKeyEquals(OBIB_UPGRADE_KEY, $given);
