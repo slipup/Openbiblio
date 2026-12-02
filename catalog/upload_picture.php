@@ -99,6 +99,12 @@ if ($dateiname != "") {
     if ($namepart == '') {
         $namepart = 'bild';
     }
+    // Medien-Nummer (bibid) voranstellen, damit gleichnamige Dateien anderer
+    // Medien nicht überschrieben werden (z. B. "cover.jpg" -> "123_cover.jpg").
+    $prefix = intval($bibid) . '_';
+    if (strpos($namepart, $prefix) !== 0) {
+        $namepart = $prefix . $namepart;
+    }
     $dateiname = $namepart . '.' . $extension;
 }
 $uploadfile = $uploaddir . $dateiname;
