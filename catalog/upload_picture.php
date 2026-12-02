@@ -158,8 +158,11 @@ if ($dateiname != "") {
 
                     # altes bild löschen
                     if (isset($biblioFlds["902a"])) {
-                        $oldPic = $biblioFlds["902a"]->getFieldData();
-                        if (file_exists("../pictures/" . $oldPic)) {
+                        // Nur den reinen Dateinamen verwenden, damit z. B. "../database_constants.php"
+                        // im Feld 902a keine Datei außerhalb von pictures/ löschen kann.
+                        // Die gerade hochgeladene Datei (gleicher Name) wird nicht gelöscht.
+                        $oldPic = basename((string) $biblioFlds["902a"]->getFieldData());
+                        if ($oldPic != "" && $oldPic != $dateiname && is_file("../pictures/" . $oldPic)) {
                             unlink("../pictures/" . $oldPic);
                         }
                         # jetzt dem Eintrag zuordnen
