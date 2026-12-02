@@ -112,6 +112,11 @@ for more details.
                         </td>
                     </tr>
                     <tr>
+                        <td style="padding: 5px"><font class="primary">Upgrade key:</font></td>
+                        <td style="padding: 5px"><input type="password" name="upgradekey" value="">
+                            <br><small>OBIB_UPGRADE_KEY (shared/global_constants.php)</small></td>
+                    </tr>
+                    <tr>
                         <td style="padding: 5px" rowspan="2" valign="top"><font
                                 class="primary">Install Test Data:</font></td>
                         <td style="padding: 5px"><input type="checkbox"

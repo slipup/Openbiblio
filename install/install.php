@@ -12,6 +12,7 @@
   }
 
   require_once("../classes/InstallQuery.php");
+  require_once("../install/installGuard.php");
 
   $locale = 'en';
   $installTestData = false;
@@ -33,6 +34,21 @@
 
 <?php
 
+  #************************************************************************************
+  #* A fresh install deletes all data and creates the admin user admin/admin.
+  #* Therefore the upgrade key (OBIB_UPGRADE_KEY in shared/global_constants.php)
+  #* is required, as for an update.
+  #************************************************************************************
+  $upgradekey = obibPostedUpgradeKey();
+  if (!obibUpgradeKeyValid($upgradekey)) {
+    echo '<p><font class="error">Wrong upgrade key. / Falscher Upgrade-Schl&uuml;ssel.</font></p>';
+    echo '<p>The key is set in OBIB_UPGRADE_KEY in shared/global_constants.php. / '
+       . 'Der Schl&uuml;ssel steht in OBIB_UPGRADE_KEY in shared/global_constants.php.</p>';
+    echo '<p><a href="../install/index.php">Back / Zur&uuml;ck</a></p>';
+    include("../install/footer.php");
+    exit();
+  }
+
   # testing connection and current version
   $installQ = new InstallQuery();
   $err = $installQ->connect_e();
@@ -53,6 +69,7 @@
         Are you sure you want to delete all library data and create new OpenBiblio
         tables?<br>
         <input type="hidden" name="confirm" value="yes">
+        <input type="hidden" name="upgradekey" value="<?php echo H($upgradekey); ?>">
         <input type="hidden" name="locale" value="<?php echo H($locale); ?>">
         <input type="hidden" name="installTestData" value="<?php if (isset($_POST["installTestData"])) echo "yes"; ?>">
         <input type="submit" value="Continue">
