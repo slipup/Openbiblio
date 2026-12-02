@@ -71,6 +71,36 @@ if (isset($biblioFlds["245a"]))
 $uploaddir = '../pictures/';
 $dateiname = basename($_FILES['picture_data']['name']);
 $tmpname = basename($_FILES['picture_data']['tmp_name']);
+
+# ****************************************************************************
+# * Make the file name safe:
+# * Only the extensions jpg, jpeg, png and gif are allowed, otherwise e.g. a
+# * file "bild.php" with an image header could be uploaded and executed by
+# * the web server. All characters except letters, digits, "-" and "_" are
+# * replaced in the name part, so names like "x.php.jpg" or ".htaccess"
+# * cannot be created either.
+# ****************************************************************************
+$allowed_extensions = array(
+    'jpg' => IMAGETYPE_JPEG,
+    'jpeg' => IMAGETYPE_JPEG,
+    'png' => IMAGETYPE_PNG,
+    'gif' => IMAGETYPE_GIF
+);
+$extension = '';
+if ($dateiname != "") {
+    $dotpos = strrpos($dateiname, '.');
+    if ($dotpos !== false) {
+        $extension = strtolower(substr($dateiname, $dotpos + 1));
+        $namepart = substr($dateiname, 0, $dotpos);
+    } else {
+        $namepart = $dateiname;
+    }
+    $namepart = preg_replace('/[^A-Za-z0-9_-]/', '_', $namepart);
+    if ($namepart == '') {
+        $namepart = 'bild';
+    }
+    $dateiname = $namepart . '.' . $extension;
+}
 $uploadfile = $uploaddir . $dateiname;
 
 $validpic = true;
@@ -96,6 +126,10 @@ if ($dateiname != "") {
             $detected_type = exif_imagetype($_FILES['picture_data']['tmp_name']);
             if (! in_array($detected_type, $allowed_types)) {
                 echo $loc->getText("PicUploadExifType"); // "Falscher Exif-Type!";
+                $validpic = false;
+            } elseif (! isset($allowed_extensions[$extension]) || $allowed_extensions[$extension] != $detected_type) {
+                // Dateiendung fehlt, ist nicht erlaubt oder passt nicht zum Bildinhalt
+                echo $loc->getText("PicUploadExifType");
                 $validpic = false;
             }
         } else {
