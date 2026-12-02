@@ -65,7 +65,14 @@ function obibUpgradeKeyValid($given)
     if (obibUpgradeKeyIsWeak() || is_array($given)) {
         return false;
     }
-    return obibKeyEquals(OBIB_UPGRADE_KEY, $given);
+    if (obibKeyEquals(OBIB_UPGRADE_KEY, $given)) {
+        return true;
+    }
+    // Wrong key: wait a few seconds, so the key cannot be guessed quickly
+    // by trying many keys. (The attempt counter in install/index.php is
+    // sent by the browser and can easily be reset, so it does not help.)
+    sleep(3);
+    return false;
 }
 
 /**********************************************************************************
