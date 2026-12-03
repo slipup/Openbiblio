@@ -1,5 +1,5 @@
 ---- 0.8.2a ---- (Sicherheitskorrekturen / security fixes, Branch security-fixes)
-Diese Version behebt mehrere Sicherheitslücken und zwei Abstürze unter PHP 8.
+Diese Version behebt mehrere Sicherheitslücken und Probleme unter PHP 8.
 
 WICHTIG beim Update / IMPORTANT when updating:
 * In database_constants.php muss OBIB_BASE_URL eingetragen sein (Adresse der
@@ -54,19 +54,46 @@ Sicherheit:
   OPAC-Verlängern, Vormerkungen) tragen das Token ebenfalls. Die Katalogsuche
   ist ausgenommen, damit ein Suchfeld auf der eigenen Homepage weiter
   funktioniert.
+* "Passwort vergessen": Mit einem falschen oder leeren Code ließ sich das
+  Passwort jedes Lesers und jedes Mitarbeiters (auch admin) ohne Anmeldung
+  neu setzen. Jetzt nur noch mit gültigem Code, der Vergleich ist
+  zeitkonstant. Der Code ist nach dem Zurücksetzen verbraucht.
+* SQL-Injection über den Link aus "Passwort vergessen" behoben.
+* Cross-Site-Scripting über die Theme-Farben (css/style.php, auch ohne
+  Anmeldung über die Theme-Vorschau erreichbar) behoben.
+* Nach dem OPAC-Login war eine Weiterleitung auf beliebige Adressen möglich
+  (Parameter RET). Jetzt nur noch auf bekannte OPAC-Seiten.
+* Bild-Dateinamen werden in img-Tags korrekt kodiert.
+* Sitzungs-Token werden mit sicherem Zufall (random_int, falls vorhanden)
+  über den vollen Wertebereich erzeugt.
+
+Bibliotheken:
+* PHPMailer von 6.9.1 auf 6.12.0 und TinyMCE von 7.2.1 auf 7.9.3
+  aktualisiert. Ungenutzte Kopien (lib/phpmailer, lib/tinymce) und das
+  Beispielskript get_oauth_token.php entfernt.
 
 PHP 8:
 * Berichte mit Wortfilter (z. B. "Mitglieder" nach Ausweisnummern) stürzten
   ab (classes/Search.php). Behoben.
 * Fehlerseiten stürzten mit HTTP 500 ab (statische Aufrufe von Fatal).
   Behoben.
+* Datenbankfehler (z. B. falsches Datenbankpasswort) führen seit PHP 8.1 zu
+  Exceptions bzw. TypeErrors. Jetzt erscheint wieder die eigene Fehlerseite.
+* E_STRICT wird ab PHP 8 nicht mehr verwendet (veraltet in PHP 8.4).
+* Mail-Betreff wird ohne utf8_decode() (veraltet seit PHP 8.2) kodiert;
+  Umlaute im Betreff werden dadurch korrekt angezeigt.
+* Dynamische Eigenschaften (veraltet seit PHP 8.2) in Query und Staff
+  deklariert.
+* Hilfswerkzeug font/makefont: Syntaxfehler unter PHP 8 ({}-Zugriff)
+  behoben.
+* Nicht mehr verwendeten PHP-4-Konstruktor in UpgradeQuery entfernt.
 
 Sonstiges:
 * Neue Mitarbeiter werden mit Spaltennamen in die Datenbank geschrieben.
 * Installationsanleitungen (deutsch/englisch) um die neuen Pflichtangaben und
   die Sperre von install/ ergänzt.
 --------
-This version fixes several security vulnerabilities and two crashes on PHP 8.
+This version fixes several security vulnerabilities and problems on PHP 8.
 
 IMPORTANT when updating:
 * OBIB_BASE_URL must be set in database_constants.php (address of the
@@ -117,11 +144,36 @@ Security:
   every POST request. Delete and change links (catalog, circulation, admin,
   OPAC renewal, holds) carry the token as well. The catalog search is exempt,
   so a search box on the library's own homepage keeps working.
+* "Password forgotten": with a wrong or empty code, the password of any
+  member and any staff user (including admin) could be reset without login.
+  Now only with a valid code, compared in constant time. The code is used up
+  after the reset.
+* SQL injection via the link from "password forgotten" fixed.
+* Cross-site scripting via the theme colors (css/style.php, reachable without
+  login through the theme preview) fixed.
+* After the OPAC login, a redirect to any address was possible (parameter
+  RET). Now only to known OPAC pages.
+* Picture file names are encoded correctly in img tags.
+* Session tokens are generated with secure randomness (random_int, if
+  available) over the full value range.
+
+Libraries:
+* PHPMailer updated from 6.9.1 to 6.12.0 and TinyMCE from 7.2.1 to 7.9.3.
+  Unused copies (lib/phpmailer, lib/tinymce) and the example script
+  get_oauth_token.php removed.
 
 PHP 8:
 * Reports with a word filter (e.g. "members" by card number) crashed
   (classes/Search.php). Fixed.
 * Error pages crashed with HTTP 500 (static calls of Fatal). Fixed.
+* Since PHP 8.1, database errors (e.g. a wrong database password) caused
+  exceptions or TypeErrors. OpenBiblio's own error page is shown again.
+* E_STRICT is no longer used on PHP 8 (deprecated in PHP 8.4).
+* Mail subject is encoded without utf8_decode() (deprecated since PHP 8.2);
+  umlauts in the subject are now shown correctly.
+* Dynamic properties (deprecated since PHP 8.2) declared in Query and Staff.
+* Tool font/makefont: syntax error on PHP 8 ({} offset access) fixed.
+* Unused PHP 4 constructor removed from UpgradeQuery.
 
 Other:
 * New staff members are written to the database with column names.
