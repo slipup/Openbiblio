@@ -11,7 +11,14 @@ class QueryMysqli extends QueryBase
   function connection()
   {
     if (!isset($this->connection)) {
-      $this->connection = mysqli_connect($this->host, $this->username, $this->password);
+      // Since PHP 8.1 mysqli throws exceptions on errors by default. OpenBiblio
+      // checks return values (false) and shows its own error page; with
+      // exceptions those checks never ran and an uncaught exception (with
+      // stack trace) was shown instead. So switch back to the classic mode.
+      if (function_exists('mysqli_report')) {
+        mysqli_report(MYSQLI_REPORT_OFF);
+      }
+      $this->connection = @mysqli_connect($this->host, $this->username, $this->password);
       if ($this->connection_is()) {
         $rc = mysqli_select_db($this->connection, $this->database_name);
         if (!$rc) {
@@ -70,6 +77,11 @@ class QueryMysqli extends QueryBase
   /* Get the MySQL error. */
   function my_error()
   {
+    // Without a connection (e.g. wrong password) only mysqli_connect_error()
+    // knows the reason; mysqli_error(false) is a TypeError since PHP 8.
+    if (!$this->connection) {
+      return mysqli_connect_error();
+    }
     return mysqli_error($this->connection);
   }
   /* . */
@@ -80,12 +92,23 @@ class QueryMysqli extends QueryBase
   /* Perform a query. Use connection() to ensure the database is connected. */
   function query($sql)
   {
-    return mysqli_query($this->connection(), $sql);
+    $connection = $this->connection();
+    if (!$connection) {
+      // No connection: return false like a failed query, so that the
+      // caller shows its error page (mysqli_query(false) is a TypeError).
+      return false;
+    }
+    return mysqli_query($connection, $sql);
   }
   /* Make strings safe for MySQL. */
   function real_escape_string($string)
   {
-    return mysqli_real_escape_string($this->connection(), $string ?: '');
+    $connection = $this->connection();
+    if (!$connection) {
+      // No connection: every following query fails anyway
+      return addslashes($string ?: '');
+    }
+    return mysqli_real_escape_string($connection, $string ?: '');
 
   }
 }
