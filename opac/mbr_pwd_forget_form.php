@@ -24,7 +24,9 @@ if (isset($_SESSION["postVars"])) {
     $postVars = $_SESSION["postVars"];
 }
 if (isset($_GET["send"])) {
-    $send = $_GET["send"];
+    // Only a number is allowed. Before, the value was printed unchanged into
+    // the page, so a link with ?send="><script>... ran script code (XSS).
+    $send = intval($_GET["send"]);
 } else {
     $send = 1;
 }
