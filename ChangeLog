@@ -66,6 +66,10 @@ Sicherheit:
 * Bild-Dateinamen werden in img-Tags korrekt kodiert.
 * Sitzungs-Token werden mit sicherem Zufall (random_int, falls vorhanden)
   über den vollen Wertebereich erzeugt.
+* Gespeicherte Werte werden escaped ausgegeben: Mitgliedernamen nach der
+  Rücknahme, Telefonnummern in der Mitgliederansicht, Namen in den
+  Seitenleisten, Theme-Namen in der Theme-Liste und der Dateiinhalt im
+  MARC-Testimport.
 
 Bibliotheken:
 * PHPMailer von 6.9.1 auf 6.12.0 und TinyMCE von 7.2.1 auf 7.9.3
@@ -87,6 +91,8 @@ PHP 8:
 * Hilfswerkzeug font/makefont: Syntaxfehler unter PHP 8 ({}-Zugriff)
   behoben.
 * Nicht mehr verwendeten PHP-4-Konstruktor in UpgradeQuery entfernt.
+* Englische Oberfläche: 11 Meldungen mit Apostroph (z. B. "isn't") führten
+  seit PHP 7 zu einem Absturz (HTTP 500). Behoben.
 
 Sonstiges:
 * Neue Mitarbeiter werden mit Spaltennamen in die Datenbank geschrieben.
@@ -156,6 +162,9 @@ Security:
 * Picture file names are encoded correctly in img tags.
 * Session tokens are generated with secure randomness (random_int, if
   available) over the full value range.
+* Stored values are escaped on output: member names after check-in, phone
+  numbers in the member view, names in the sidebars, theme names in the
+  theme list and the file content in the MARC test import.
 
 Libraries:
 * PHPMailer updated from 6.9.1 to 6.12.0 and TinyMCE from 7.2.1 to 7.9.3.
@@ -174,6 +183,8 @@ PHP 8:
 * Dynamic properties (deprecated since PHP 8.2) declared in Query and Staff.
 * Tool font/makefont: syntax error on PHP 8 ({} offset access) fixed.
 * Unused PHP 4 constructor removed from UpgradeQuery.
+* English interface: 11 messages with an apostrophe (e.g. "isn't") caused a
+  crash (HTTP 500) since PHP 7. Fixed.
 
 Other:
 * New staff members are written to the database with column names.
