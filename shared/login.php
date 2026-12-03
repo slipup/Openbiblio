@@ -84,23 +84,22 @@ if (str_replace(' ','',$pwd) == "") {
 
             if ($staff == false) { 
                 # invalid password.  Add one to login attempts.
+                # The attempts are counted in the database, not in the session:
+                # a session counter could be bypassed by sending no cookie.
                 $error_found = true;
                 $pageErrors["pwd"] = $loc->getText("loginPwdInvErr");
-                if (!isset($_SESSION["loginAttempts"]) || ($_SESSION["loginAttempts"] == "")) {
-                    $sess_login_attempts = 1;
-                } else {
-                    $sess_login_attempts = $_SESSION["loginAttempts"] + 1;
-                }
-                $_SESSION["loginAttempts"] = $sess_login_attempts;   
+                $login_failures = $staffQ->addLoginFailure($username);
                 # Suspend userid if there are too many login attempts
-                if ($sess_login_attempts >= OBIB_LOGIN_ATTEMPTS ) {
+                if ($login_failures >= OBIB_LOGIN_ATTEMPTS ) {
                     $staffQ->LoginTimeoutStaff($username);
                     $staffQ->close();
-                    $_SESSION["loginAttempts"] = 0;
                     $_SESSION["loginPage"] = $tab;
                     header("Location: timeout.php");
                     exit();
                 }
+            } else {
+                # Successful login: reset the counter of failed logins
+                $staffQ->resetLoginFailures($username);
             }
         } else {
         #****************************************************************************

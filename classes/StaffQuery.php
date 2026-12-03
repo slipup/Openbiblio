@@ -70,9 +70,41 @@ class StaffQuery extends Query {
    */
   function LoginTimeoutStaff($username)
   {
-    $sql = $this->mkSQL("update staff set pwd_timeout=sysdate() "
+    $sql = $this->mkSQL("update staff set pwd_timeout=sysdate(), login_failures = 0 "
                         . "where username = lower(%Q)", $username);
     return $this->_query($sql, "Error suspending staff member.");
+  }
+
+  /****************************************************************************
+   * Counts a failed login in the database (not in the session, so the
+   * counter cannot be reset by starting a new session).
+   * @param string $username username of staff member
+   * @return int number of failed logins since the last successful login
+   * @access public
+   ****************************************************************************
+   */
+  function addLoginFailure($username)
+  {
+    $sql = $this->mkSQL("update staff set login_failures = login_failures + 1 "
+                        . "where username = lower(%Q)", $username);
+    $this->_query($sql, "Error counting failed login.");
+    $row = $this->select1($this->mkSQL("select login_failures from staff "
+                        . "where username = lower(%Q)", $username));
+    return intval($row["login_failures"]);
+  }
+
+  /****************************************************************************
+   * Resets the counter of failed logins after a successful login.
+   * @param string $username username of staff member
+   * @return boolean returns false, if error occurs
+   * @access public
+   ****************************************************************************
+   */
+  function resetLoginFailures($username)
+  {
+    $sql = $this->mkSQL("update staff set login_failures = 0 "
+                        . "where username = lower(%Q)", $username);
+    return $this->_query($sql, "Error resetting failed logins.");
   }
 
   /****************************************************************************
