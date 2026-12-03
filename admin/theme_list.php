@@ -90,7 +90,7 @@
       <?php } ?>
     </td>
     <td valign="top" class="<?php echo H($row_class);?>">
-      <?php echo $theme->getThemeName();?>
+      <?php echo H($theme->getThemeName());?>
     </td>
     <td valign="top" class="<?php echo H($row_class);?>">
       <?php if ($theme->getThemeid() == OBIB_THEMEID) { echo $loc->getText("adminTheme_Inuse"); } else { echo "&nbsp;"; } ?>
