@@ -8,6 +8,7 @@
   $nav = "view";
   $restrictInDemo = true;
   require_once("../shared/logincheck.php");
+  obibCsrfCheck(); // deletes on GET: link must carry the CSRF token
   require_once("../classes/BiblioCopyQuery.php");
   require_once("../classes/BiblioStatusHistQuery.php");
   require_once("../functions/errorFuncs.php");

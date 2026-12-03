@@ -87,7 +87,7 @@
 <form name="delbiblioform" method="POST" action="../shared/biblio_view.php?bibid=<?php echo HURL($bibid);?>">
 <?php echo $loc->getText("biblioDelConfirmMsg",array("title"=>$title)); ?>
 <br><br>
-      <input type="button" onClick="self.location='../catalog/biblio_del.php?bibid=<?php echo HURL($bibid);?>&amp;title=<?php echo HURL($title);?>'" value="<?php echo $loc->getText("catalogDelete"); ?>" class="button">
+      <input type="button" onClick="self.location='../catalog/biblio_del.php?bibid=<?php echo HURL($bibid);?>&amp;title=<?php echo HURL($title);?>&amp;<?php echo obibCsrfParam();?>'" value="<?php echo $loc->getText("catalogDelete"); ?>" class="button">
       <input type="submit" value="<?php echo $loc->getText("catalogCancel"); ?>" class="button">
 </form>
 </center>

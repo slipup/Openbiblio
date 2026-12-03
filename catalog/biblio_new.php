@@ -26,6 +26,7 @@ if (!isset($_REQUEST['posted'])) {
   } else {
     $restrictInDemo = true;
     require_once("../shared/logincheck.php");
+    obibCsrfCheck(); // saving: also via GET (?posted=1) only with token
     $biblio = postVarsToBiblio($postVars);
     $pageErrors = array();
     if (!$biblio->validateData()) {
