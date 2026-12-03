@@ -1,3 +1,98 @@
+---- 0.8.2a ---- (Sicherheitskorrekturen / security fixes, Branch security-fixes)
+Diese Version behebt mehrere Sicherheitslücken und zwei Abstürze unter PHP 8.
+
+WICHTIG beim Update / IMPORTANT when updating:
+* In database_constants.php muss OBIB_BASE_URL eingetragen sein (Adresse der
+  Installation, z. B. "https://www.meine-bibliothek.de/openbiblio"), sonst
+  startet OpenBiblio nicht.
+* In shared/global_constants.php muss OBIB_UPGRADE_KEY ein eigener Wert mit
+  mindestens 12 Zeichen sein, sonst verweigern Installation und Update.
+* Die Datenbank wird auf Version 0.8.2 gehoben (neue Spalte login_failures).
+  Bitte vorher sichern und das Update über install/index.php ausführen.
+
+Sicherheit:
+* Angemeldete Leser konnten im OPAC das Passwort anderer Leser ändern
+  (Mitgliedsnummer im Formular austauschbar). Behoben.
+* Neuinstallation (Löschen aller Daten) war ohne Anmeldung möglich, das Update
+  ließ sich ohne Upgrade-Key starten. Jetzt ist der Key für beides Pflicht,
+  schwache oder voreingestellte Keys werden abgelehnt, falsche Keys bremsen
+  3 Sekunden.
+* Nach Installation bzw. Update wird install/ über die Datei
+  install/install.lock gesperrt. Nach dem Einspielen einer neuen Version ist
+  das Update automatisch wieder möglich.
+* SQL-Injection über die Einstellungen im Update auf 0.8.1 behoben.
+* install/phpinfo.php entfernt (zeigte die Serverkonfiguration öffentlich).
+* Über den Bild-Upload ließ sich PHP-Code hochladen und ausführen. Jetzt nur
+  noch jpg, jpeg, png und gif, passend zum Bildinhalt.
+* Beim Bildwechsel konnten über Feld 902a beliebige Dateien gelöscht werden.
+  Behoben.
+* Neue Bilder bekommen die Medien-Nummer vorangestellt (z. B. 123_cover.jpg),
+  damit Bilder anderer Medien nicht überschrieben werden.
+* Der Link in "Passwort vergessen"-Mails ließ sich über den Host-Header auf
+  fremde Server umlenken. Die Adresse kommt jetzt nur noch aus OBIB_BASE_URL.
+* Die Sperre nach zu vielen Fehlversuchen beim Login ließ sich ohne Cookie
+  umgehen. Die Fehlversuche werden jetzt in der Datenbank gezählt
+  (Mitarbeiter und Leser), nach einem Fehlversuch wartet der Server 2 Sekunden.
+* Cross-Site-Scripting über den Parameter "send" in "Passwort vergessen"
+  behoben.
+* Sortierung der Katalogsuche auf "author"/"title" begrenzt (Härtung).
+
+PHP 8:
+* Berichte mit Wortfilter (z. B. "Mitglieder" nach Ausweisnummern) stürzten
+  ab (classes/Search.php). Behoben.
+* Fehlerseiten stürzten mit HTTP 500 ab (statische Aufrufe von Fatal).
+  Behoben.
+
+Sonstiges:
+* Neue Mitarbeiter werden mit Spaltennamen in die Datenbank geschrieben.
+* Installationsanleitungen (deutsch/englisch) um die neuen Pflichtangaben und
+  die Sperre von install/ ergänzt.
+--------
+This version fixes several security vulnerabilities and two crashes on PHP 8.
+
+IMPORTANT when updating:
+* OBIB_BASE_URL must be set in database_constants.php (address of the
+  installation, e.g. "https://www.example.org/openbiblio"), otherwise
+  OpenBiblio does not start.
+* OBIB_UPGRADE_KEY in shared/global_constants.php must be your own value with
+  at least 12 characters, otherwise install and update are refused.
+* The database is upgraded to version 0.8.2 (new column login_failures).
+  Please back it up first and run the update via install/index.php.
+
+Security:
+* Logged-in members could change the password of other members in the OPAC
+  (member id in the form could be replaced). Fixed.
+* A fresh install (deleting all data) was possible without login, and the
+  update could be started without the upgrade key. The key is now required
+  for both, weak or default keys are refused, wrong keys cause a 3 second delay.
+* After install or update, install/ is locked by the file install/install.lock.
+  After copying a new version, the update is possible again automatically.
+* SQL injection via the settings of the upgrade to 0.8.1 fixed.
+* install/phpinfo.php removed (showed the server configuration publicly).
+* PHP code could be uploaded and executed via the picture upload. Now only
+  jpg, jpeg, png and gif matching the image content are accepted.
+* When replacing a picture, arbitrary files could be deleted via field 902a.
+  Fixed.
+* New pictures get the bibid as prefix (e.g. 123_cover.jpg), so pictures of
+  other items are not overwritten.
+* The link in "password forgotten" mails could be redirected to a foreign
+  server via the Host header. The address now only comes from OBIB_BASE_URL.
+* The lock after too many failed logins could be bypassed without a cookie.
+  Failed logins are now counted in the database (staff and members), and the
+  server waits 2 seconds after a failed login.
+* Cross-site scripting via the parameter "send" in "password forgotten" fixed.
+* Sorting of the catalog search limited to "author"/"title" (hardening).
+
+PHP 8:
+* Reports with a word filter (e.g. "members" by card number) crashed
+  (classes/Search.php). Fixed.
+* Error pages crashed with HTTP 500 (static calls of Fatal). Fixed.
+
+Other:
+* New staff members are written to the database with column names.
+* Install instructions (German/English) updated with the new required
+  settings and the lock of install/.
+
 ---- 0.8.1 ----
 Folgende Änderungen wurden in der Version 0.8.1 umgesetzt:
 Danke diesmal an Michael Veit, der den größten Teil der neuen Funktionen programmiert hat, aber natürlich an alle anderen Mitwirkenden für Bugfixes, Ideen etc. :-)
