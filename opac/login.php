@@ -83,7 +83,7 @@ if (str_replace(' ', '', $pwd) == "") {
                         exit();
                     }
                 } else {
-                    $token = rand(- 10000, 10000);
+                    $token = obibRandomInt(1, 2147483647);
                     # Successful login: reset the counter of failed logins
                     $mbrQ->resetLoginFailures($mbr->getMbrid());
                     $mbrQ->close();

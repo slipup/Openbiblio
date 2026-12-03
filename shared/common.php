@@ -112,6 +112,19 @@ function obibBaseUrl()
     return rtrim(OBIB_BASE_URL, '/');
 }
 
+/****************************************************************************
+ * Returns a random integer from a cryptographically secure source if
+ * available (random_int, PHP >= 7), otherwise mt_rand (older PHP versions).
+ ****************************************************************************
+ */
+function obibRandomInt($min, $max)
+{
+    if (function_exists('random_int')) {
+        return random_int($min, $max);
+    }
+    return mt_rand($min, $max);
+}
+
 # Compatibility
 $phpver = explode('.', PHP_VERSION);
 if ($phpver[0] >= 5 || ($phpver[0] == 4 && $phpver[1] >= 3)) {

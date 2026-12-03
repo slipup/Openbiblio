@@ -56,8 +56,9 @@ class SessionQuery extends Query {
     if (!$this->_query($sql, "Error deleting session information.")) {
       return false;
     }
-    srand((double) microtime() * 1000000);
-    $token = rand(-10000,10000);
+    // Random token over the whole range of the INT column (before only
+    // rand(-10000,10000), i.e. 20,001 possible values, seeded with the time)
+    $token = obibRandomInt(1, 2147483647);
     $sql = $this->mkSQL("insert into session "
                         . "values (%N, sysdate(), %N) ",
                         $userid, $token);
