@@ -296,11 +296,13 @@ class StaffQuery extends Query {
   function resetPwd($staff) {
       $pwdhash = password_hash($staff->getPwd(), PASSWORD_DEFAULT);
       if ($staff->getUserid() != NULL) {
-        $sql = $this->mkSQL("update staff set pwd=%Q "
+        // pwd_forgotten = NULL: a code from a "password forgotten" mail
+        // can only be used once and is invalid after any password change
+        $sql = $this->mkSQL("update staff set pwd=%Q, pwd_forgotten=NULL "
                           . "where userid=%N ",
                             $pwdhash, $staff->getUserid());
       } else if ($staff->getUsername() != NULL) {
-          $sql = $this->mkSQL("update staff set pwd=%Q "
+          $sql = $this->mkSQL("update staff set pwd=%Q, pwd_forgotten=NULL "
                         . "where username=%Q ",
                           $pwdhash, $staff->getUsername());
       }

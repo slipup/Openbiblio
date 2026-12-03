@@ -330,7 +330,9 @@ class MemberQuery extends Query
   function resetPwd($mbr) {
     $pwdhash = password_hash($mbr->getPwd(), PASSWORD_DEFAULT);
 
-        $sql = $this->mkSQL("update `member` set `pwd`=%Q "
+        // pwd_forgotten = NULL: a code from a "password forgotten" mail
+        // can only be used once and is invalid after any password change
+        $sql = $this->mkSQL("update `member` set `pwd`=%Q, `pwd_forgotten`=NULL "
                         . "where mbrid = %N ",
                         $pwdhash, $mbr->getMbrid());
   
