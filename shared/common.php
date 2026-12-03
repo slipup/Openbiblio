@@ -44,8 +44,12 @@ if ($phpver[0] == 4) {
     error_reporting(E_ALL ^ E_NOTICE);
 } elseif ($phpver[0] == 5 && $phpver[1] < 3) {
     error_reporting(E_ALL & ~E_NOTICE & ~E_STRICT);
-} else {
+} elseif ($phpver[0] < 8) {
     error_reporting(E_ALL & ~E_NOTICE & ~E_STRICT & ~E_DEPRECATED);
+} else {
+    # E_STRICT has no effect since PHP 8.0 and is deprecated since PHP 8.4
+    # (using the constant emits a deprecation notice), so it is left out.
+    error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED);
 }
 
 # Escaping shorthands
