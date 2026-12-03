@@ -216,6 +216,22 @@ if (!isset($doing_install) or !$doing_install) {
             unset(${$k});
         }
     }
+
+    /* Protection against Cross-Site Request Forgery (see functions/csrfFuncs.php):
+     * - every POST request must carry the token of the session,
+     * - the token is added automatically to every <form method="post">.
+     * Exception: the catalog search only reads data and may also be sent
+     * from a search box on the library's own homepage. */
+    require_once("../functions/csrfFuncs.php");
+    obibCsrfToken();
+    $csrfReadOnlyPages = array('shared/biblio_search.php');
+    $csrfScript = basename(dirname($_SERVER['SCRIPT_NAME'])) . '/' . basename($_SERVER['SCRIPT_NAME']);
+    if (isset($_SERVER['REQUEST_METHOD']) && strtoupper($_SERVER['REQUEST_METHOD']) == 'POST'
+        && !in_array($csrfScript, $csrfReadOnlyPages)) {
+        obibCsrfCheck();
+    }
+    unset($csrfReadOnlyPages, $csrfScript);
+    ob_start('obibCsrfInjectForms');
 }
 
 ?>
