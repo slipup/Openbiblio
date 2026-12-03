@@ -22,6 +22,7 @@
   }
   $restrictInDemo = TRUE;
   require_once("../shared/logincheck.php");
+  obibCsrfCheck(); // deletes on GET: link must carry the CSRF token
   require_once("../classes/BiblioHoldQuery.php");
   require_once("../functions/errorFuncs.php");
   require_once("../classes/Localize.php");

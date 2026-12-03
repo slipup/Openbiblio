@@ -267,7 +267,7 @@ if ($biblioQ->getRowCount() == 0) {
             $toolate = 1;
         } else {
         ?>
-        <a href="../opac/renew.php?barcodeNmbr=<?php echo HURL($biblio->getBarcodeNmbr());?>&amp;mbrid=<?php echo HURL($mbrid);?>&amp;renewal"><?php echo $loc->getText("Renew item"); ?></A>
+        <a href="../opac/renew.php?barcodeNmbr=<?php echo HURL($biblio->getBarcodeNmbr());?>&amp;mbrid=<?php echo HURL($mbrid);?>&amp;renewal&amp;<?php echo obibCsrfParam(); ?>"><?php echo $loc->getText("Renew item"); ?></A>
             <?php
             if ($biblio->getRenewalCount() > 0) {
             ?>

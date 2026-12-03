@@ -24,6 +24,8 @@
     header("Location: ../opac/index.php");
     exit();
   }
+  // Called per link (mbr_account.php): token required
+  obibCsrfCheck();
   $barcode = trim($_POST["barcodeNmbr"]);
   $mbrid = trim($_POST["mbrid"]);
   $mbrQ = new MemberQuery;
