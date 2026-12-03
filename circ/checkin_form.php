@@ -69,8 +69,8 @@ if (isset($_GET['barcode'])) {
         ));
         echo '<a href="../circ/mbr_view.php?mbrid=' . HURL($mbr->getMbrid()) . '&amp;reset=Y">';
         echo $loc->getText("%fname% %lname%", array(
-            'fname' => $mbr->getFirstName(),
-            'lname' => $mbr->getLastName()
+            'fname' => H($mbr->getFirstName()),
+            'lname' => H($mbr->getLastName())
         ));
         echo '</a>.';
         echo '</p>';
