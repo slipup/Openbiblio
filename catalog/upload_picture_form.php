@@ -64,7 +64,7 @@ if (isset($biblioFlds["902a"]))
 <table class="primary"> 
   <tr>
     <td valign="top" class="primary">
-<img src="../pictures/<?php echo $biblioFlds["902a"]->getFieldData();?>" width="150" >
+<img src="../pictures/<?php echo H(rawurlencode((string) $biblioFlds["902a"]->getFieldData()));?>" width="150" >
     </td>
   </tr>
 </table>

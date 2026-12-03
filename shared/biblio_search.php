@@ -326,7 +326,7 @@ function changePage(page,sort)
      <td style="white-space:nowrap" class="primary" valign="top" align="center" rowspan="2">
      <?php if ($biblio->getPicture() != "") { ?>
       <a href="../shared/biblio_view.php?bibid=<?php echo HURL($biblio->getBibid());?>&amp;tab=<?php echo HURL($tab);?>">
-      <img src="../pictures/<?php echo $biblio->getPicture();?>" width="100"  border="0" align="bottom"></a>
+      <img src="../pictures/<?php echo H(rawurlencode((string) $biblio->getPicture()));?>" width="100"  border="0" align="bottom"></a>
       <?php } else { echo " "; } ?>
     </td>
     <!-- picture end  -->

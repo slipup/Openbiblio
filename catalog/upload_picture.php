@@ -157,7 +157,7 @@ if ($dateiname != "") {
 <table class="primary">
 	<tr>
 		<td valign="top" class="primary"><img
-			src="../pictures/<?php echo $dateiname;?>" width="150"></td>
+			src="../pictures/<?php echo H(rawurlencode((string) $dateiname));?>" width="150"></td>
 	</tr>
 </table>
 <?php
