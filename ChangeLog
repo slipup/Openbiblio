@@ -48,6 +48,12 @@ Sicherheit:
 * Fehlerseiten zeigen SQL und Backtrace nur noch, wenn
   OBIB_SHOW_ERROR_DETAILS (shared/global_constants.php) auf true steht,
   sonst stehen die Details im Fehlerprotokoll des Webservers.
+* Schutz gegen gefälschte Anfragen (CSRF): Jede Sitzung hat ein geheimes
+  Token. Es wird automatisch in alle POST-Formulare eingefügt und bei jeder
+  POST-Anfrage geprüft. Lösch- und Änderungslinks (Katalog, Ausleihe, Admin,
+  OPAC-Verlängern, Vormerkungen) tragen das Token ebenfalls. Die Katalogsuche
+  ist ausgenommen, damit ein Suchfeld auf der eigenen Homepage weiter
+  funktioniert.
 
 PHP 8:
 * Berichte mit Wortfilter (z. B. "Mitglieder" nach Ausweisnummern) stürzten
@@ -106,6 +112,11 @@ Security:
 * Error pages only show SQL and backtrace if OBIB_SHOW_ERROR_DETAILS
   (shared/global_constants.php) is true, otherwise the details are written to
   the web server's error log.
+* Protection against cross-site request forgery (CSRF): every session has a
+  secret token. It is added automatically to all POST forms and checked for
+  every POST request. Delete and change links (catalog, circulation, admin,
+  OPAC renewal, holds) carry the token as well. The catalog search is exempt,
+  so a search box on the library's own homepage keeps working.
 
 PHP 8:
 * Reports with a word filter (e.g. "members" by card number) crashed
