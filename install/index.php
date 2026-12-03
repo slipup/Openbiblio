@@ -156,7 +156,9 @@ for more details.
 
     <font class="error"><?php echo $loc->getText('BackupDatabase'); ?></font>
 <?php
-    if ( OBIB_LATEST_DB_VERSION == '0.8.1'){ 
+    // Every update starts with the key query in upgradeSettings.php
+    // (before: only if the latest DB version was 0.8.1)
+    if (true) {
    
 ?>
         <form name="updateForm" method="POST" action="../install/upgradeSettings.php">
@@ -195,9 +197,6 @@ for more details.
                                 <input type="submit" value="Update"></td>
                         </tr>
                     </table>           
-    <?php   } else if ( OBIB_LATEST_DB_VERSION != '0.8.1'){?>                
-                <form name="updateForm" method="POST" action="../install/update.php">
-                    <input type="submit" value="Update">
     <?php
             } else {
                 echo '<p><font class="error">' . $loc->getText("UpgradeSuspended") . '</font></p>';

@@ -32,7 +32,8 @@
     exit();
   }
 
-  if (OBIB_LATEST_DB_VERSION == '0.8.1') {
+  # The settings from upgradeSettings.php are only sent for the step to 0.8.1
+  if (isset($_POST["pwdForgottenSettings"])) {
       $settings = $_POST;
       if (isset($_POST["mbrAccountOnline"]) == 'checked') {
         $mbrAccountOnline = 'Y';

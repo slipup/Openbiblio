@@ -86,7 +86,20 @@
   }
   echo "Building OpenBiblio tables, please wait...<br>\n";
   
-  $installQ->freshInstall($locale, $installTestData);
+  # The SQL files for a fresh install exist for 0.8.1. Newer database versions
+  # are reached with the normal upgrade steps (see UpgradeQuery).
+  $installQ->freshInstall($locale, $installTestData, '0.8.1');
+  if (OBIB_LATEST_DB_VERSION != '0.8.1') {
+    require_once("../classes/UpgradeQuery.php");
+    $upgradeQ = new UpgradeQuery();
+    list($notices, $error) = $upgradeQ->performUpgrade_e();
+    $upgradeQ->close();
+    if ($error) {
+      echo H($error->toStr());
+      include("../install/footer.php");
+      exit();
+    }
+  }
   $installQ->close();
   $version = $installQ->getCurrentDatabaseVersion();
   if ($version) {

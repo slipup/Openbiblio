@@ -29,7 +29,13 @@
 <h1 class="headerUpgrade">OpenBiblio Upgrade - New Settings:</h1>
 
 <?php
-if ( OBIB_LATEST_DB_VERSION == '0.8.1') {
+// The settings form below is only needed for the upgrade step to 0.8.1.
+// The key check and the form itself are needed for every update.
+$upgradeVersionQ = new UpgradeQuery();
+$dbVersion = $upgradeVersionQ->getCurrentDatabaseVersion();
+$upgradeVersionQ->close();
+$needsSettings081 = ($dbVersion && version_compare($dbVersion, '0.8.1', '<'));
+
     // Query the upgrade key before the upgrade begins
     $upgradekey = obibPostedUpgradeKey();
     if (!obibUpgradeKeyValid($upgradekey)) {
@@ -48,6 +54,7 @@ if ( OBIB_LATEST_DB_VERSION == '0.8.1') {
     // update.php checks the key again, so it is passed on
     echo '<input type="hidden" name="upgradekey" value="' . H($upgradekey) . '">';
     echo '<font class="error">WARNING - Please back up your database before updating.</font>';
+    if ($needsSettings081) {
 ?>
     <div class="upgradeSettings">
        <div class="upgradeSetting">

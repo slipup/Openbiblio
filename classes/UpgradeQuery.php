@@ -71,7 +71,8 @@ class UpgradeQuery extends InstallQuery {
       '0.5.2' => '_upgrade052_e',
       '0.6.0' => '_upgrade060_e',
       '0.7.0' => '_upgrade071_e',
-      '0.7.1' => '_upgrade081_e'
+      '0.7.1' => '_upgrade081_e',
+      '0.8.1' => '_upgrade082_e'
     );    
     $tmpPrfx = "obiblio_upgrade_";
     # FIXME - translate upgrade messages
@@ -430,7 +431,8 @@ class UpgradeQuery extends InstallQuery {
                     . 'ADD pwd_forgotten varchar(255) NULL AFTER pwd_timeout ');
     $this->exec("ALTER TABLE " . $prfx . "staff "
                     . "ADD pwd_forgotten_time DATETIME NULL DEFAULT '1970-01-01 00:00:00' AFTER pwd_forgotten ");
-    $this->exec("UPDATE " . $prfx . 'settings SET version = "' . OBIB_LATEST_DB_VERSION . '"');
+    // Fixed version: this step only upgrades to 0.8.1, the next steps follow
+    $this->exec("UPDATE " . $prfx . 'settings SET version = "0.8.1"');
     $this->exec('ALTER TABLE ' . $prfx . 'settings '
                     . 'ADD login_attempts INT(2) NOT NULL AFTER html_lang_attr ');
     $this->exec($this->mkSQL('UPDATE ' . $prfx . 'settings SET login_attempts = %N', $settings["loginAttempts"]));
@@ -473,6 +475,22 @@ class UpgradeQuery extends InstallQuery {
                 . ", mail_from_name = %Q WHERE id < 3",
                 $settings["mailFromMail"], $settings["mailFromName"]));
     
+    $notices = array();
+    return array($notices, NULL);
+  }
+
+  /* Upgrade 0.8.1 to 0.8.2
+   * New column login_failures in staff and member: counts failed logins in the
+   * database instead of the session, so the lock after too many attempts cannot
+   * be bypassed by starting a new session. */
+  function _upgrade082_e($prfx, $tmpPrfx) {
+    foreach (array('staff', 'member') as $table) {
+      if (!$this->columnExists($prfx . $table, 'login_failures')) {
+        $this->exec('ALTER TABLE ' . $prfx . $table
+                    . ' ADD login_failures INT NOT NULL DEFAULT 0 AFTER pwd_timeout');
+      }
+    }
+    $this->exec('UPDATE ' . $prfx . 'settings SET version = "0.8.2"');
     $notices = array();
     return array($notices, NULL);
   }

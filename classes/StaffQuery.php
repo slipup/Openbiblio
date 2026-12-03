@@ -170,7 +170,13 @@ class StaffQuery extends Query {
       return false;
     }
     $pwdhash = password_hash($staff->getPwd(), PASSWORD_DEFAULT);
-    $sql = $this->mkSQL("insert into staff values (null, sysdate(), sysdate(), "
+    // Column names are listed explicitly, so that new columns
+    // (e.g. login_failures since 0.8.2) do not break the insert
+    $sql = $this->mkSQL("insert into staff (userid, create_dt, last_change_dt, "
+                        . "last_change_userid, username, pwd, pwd_timeout, pwd_forgotten, "
+                        . "pwd_forgotten_time, last_name, first_name, email, suspended_flg, "
+                        . "admin_flg, circ_flg, circ_mbr_flg, catalog_flg, reports_flg) "
+                        . "values (null, sysdate(), sysdate(), "
                         . "%N, %Q, " 
                         . "%Q, '1970-01-01 12:00:00', %Q, '1970-01-01 12:00:00', %Q, ",
                         $staff->getLastChangeUserid(), $staff->getUsername(),
