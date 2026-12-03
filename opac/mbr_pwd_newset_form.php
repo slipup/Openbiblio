@@ -22,7 +22,8 @@ if (isset($_SESSION["pageErrors"])) {
 if (isset($_SESSION["postVars"])) {
     $postVars = $_SESSION["postVars"];
 }
-if(!isset($_GET['mbrid']) || !isset($_GET['code'])) {
+if(!isset($_GET['mbrid']) || !isset($_GET['code']) || !is_string($_GET['mbrid'])
+   || !ctype_digit($_GET['mbrid']) || !is_string($_GET['code'])) {
     require_once("../shared/header_opac.php");
     echo $loc->getText('errInvalidPwdForgottenURL');
     include("../shared/footer.php");
