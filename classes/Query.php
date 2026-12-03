@@ -13,6 +13,9 @@ class Query
     var $_link;
     var $_conn;
     var $_error;
+    // Set by subclasses (e.g. duplicate barcode/username), declared here
+    // because dynamic properties are deprecated since PHP 8.2
+    var $_errorOccurred = false;
 
 
     /* This constructor will never do more than call connect_e() and throw a

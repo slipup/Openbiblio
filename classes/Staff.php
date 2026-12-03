@@ -17,6 +17,7 @@ require_once("../classes/Localize.php");
 class Staff
 {
     var $_userid = "";
+    var $_createDt = "";
     var $_lastChangeDt = "";
     var $_lastChangeUserid = "";
     var $_lastChangeUsername = "";
