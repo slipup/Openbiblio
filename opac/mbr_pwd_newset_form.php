@@ -90,7 +90,7 @@ if(isset($result) && $result == null) {
     #**************************************************************************
     #* Check the password code
     #**************************************************************************
-    if(hash('sha256', $code) != $result['pwd_forgotten']) {
+    if($result['pwd_forgotten'] == '' || !obibEquals($result['pwd_forgotten'], hash('sha256', (string) $code))) {
         $error = $loc->getText('errInvalidPwdForgottenURL');
     }
     if(!isset($send)) {
@@ -99,8 +99,10 @@ if(isset($result) && $result == null) {
     
     #**************************************************************************
     #* The code is correct, so the member user can set a new password.
+    #* Only if no error was found above (invalid or expired code)! Before,
+    #* the new password was saved even with a wrong code.
     #**************************************************************************
-    if(isset($send)) {
+    if(isset($send) && $error === NULL) {
         $mbr = new Member();
         $mbr->setMbrid($mbrid);
         $mbr->setPwd($_POST['pwd']);

@@ -113,6 +113,28 @@ function obibBaseUrl()
 }
 
 /****************************************************************************
+ * Compares two strings in constant time (no timing attack on secrets).
+ * hash_equals() if available (PHP >= 5.6), otherwise an own implementation.
+ ****************************************************************************
+ */
+function obibEquals($known, $given)
+{
+    $known = (string) $known;
+    $given = (string) $given;
+    if (function_exists('hash_equals')) {
+        return hash_equals($known, $given);
+    }
+    if (strlen($known) != strlen($given)) {
+        return false;
+    }
+    $result = 0;
+    for ($i = 0; $i < strlen($known); $i++) {
+        $result |= ord($known[$i]) ^ ord($given[$i]);
+    }
+    return $result === 0;
+}
+
+/****************************************************************************
  * Returns a random integer from a cryptographically secure source if
  * available (random_int, PHP >= 7), otherwise mt_rand (older PHP versions).
  ****************************************************************************
