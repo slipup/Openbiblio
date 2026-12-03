@@ -191,6 +191,23 @@ require_once('../classes/Nav.php');
 if (!isset($doing_install) or !$doing_install) {
     require_once("../shared/read_settings.php");
 
+    /* Secure settings for the session cookie (before session_start):
+     * - httponly: JavaScript cannot read the cookie (limits the damage of XSS)
+     * - use_strict_mode: ids that the server did not create are rejected
+     * - use_only_cookies: no session id in the URL
+     * - samesite=Lax: the cookie is not sent with form posts from foreign
+     *   sites (protection against CSRF); links from e-mails keep working
+     * - secure: only over HTTPS, if the page is called via HTTPS
+     * ini_set() simply returns false for settings an old PHP version does
+     * not know (cookie_samesite exists since PHP 7.3). */
+    ini_set('session.cookie_httponly', '1');
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    ini_set('session.cookie_samesite', 'Lax');
+    if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != '' && strtolower($_SERVER['HTTPS']) != 'off') {
+        ini_set('session.cookie_secure', '1');
+    }
+
     /* Making session user info available on all pages. */
     session_start();
     # Forcibly disable register_globals
