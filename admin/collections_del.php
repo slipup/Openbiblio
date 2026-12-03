@@ -8,6 +8,7 @@
   $nav = "collections";
   $restrictInDemo = true;
   require_once("../shared/logincheck.php");
+  obibCsrfCheck(); // deletes also on GET: token required
   require_once("../classes/DmQuery.php");
   require_once("../functions/errorFuncs.php");
   require_once("../classes/Localize.php");

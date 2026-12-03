@@ -6,6 +6,7 @@
   require_once("../shared/common.php");
   $tab='admin';
   require_once("../shared/logincheck.php");
+  obibCsrfCheck(); // deletes also on GET: token required
   require_once("../classes/MaterialFieldQuery.php");
 
   if (!isset($_GET["xref_id"])) {
