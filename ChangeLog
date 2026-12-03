@@ -40,6 +40,14 @@ Sicherheit:
   Fixation).
 * Session-Cookie mit HttpOnly, SameSite=Lax, strengem Modus und bei HTTPS
   mit Secure.
+* Berichte und Drucklayouts nur noch mit Berichtsrechten (vorher über den
+  Parameter "tab" umgehbar, layout.php sogar ohne Anmeldung). Der
+  Befehlsbogen für den Offline-Betrieb ist jetzt für die Ausleihe erreichbar.
+* Berichtstyp und Schriftname werden echt geprüft statt mit assert(); bei
+  abgeschalteten Assertions ließen sich sonst beliebige PHP-Dateien einbinden.
+* Fehlerseiten zeigen SQL und Backtrace nur noch, wenn
+  OBIB_SHOW_ERROR_DETAILS (shared/global_constants.php) auf true steht,
+  sonst stehen die Details im Fehlerprotokoll des Webservers.
 
 PHP 8:
 * Berichte mit Wortfilter (z. B. "Mitglieder" nach Ausweisnummern) stürzten
@@ -90,6 +98,14 @@ Security:
   fixation).
 * Session cookie with HttpOnly, SameSite=Lax, strict mode and, with HTTPS,
   Secure.
+* Reports and print layouts only with report rights (before, this could be
+  bypassed with the parameter "tab", layout.php even without login). The
+  offline command sheet is now available for circulation.
+* Report type and font name are really checked instead of assert(); with
+  assertions switched off, any PHP file could be included before.
+* Error pages only show SQL and backtrace if OBIB_SHOW_ERROR_DETAILS
+  (shared/global_constants.php) is true, otherwise the details are written to
+  the web server's error log.
 
 PHP 8:
 * Reports with a word filter (e.g. "members" by card number) crashed
