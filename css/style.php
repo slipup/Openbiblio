@@ -378,15 +378,15 @@ table.results {
 table.resultshead {
   width: 100%;
   border-collapse: separate;
-  border-top: solid <?php echo OBIB_ALT2_BG;?> 3px;
-  border-bottom: solid <?php echo OBIB_ALT2_BG;?> 3px;
+  border-top: solid <?php echo H(OBIB_ALT2_BG);?> 3px;
+  border-bottom: solid <?php echo H(OBIB_ALT2_BG);?> 3px;
   clear: both;
 }
 table.resultshead th {
   text-align: left;
-  color: <?php echo OBIB_PRIMARY_FONT_COLOR;?>;
+  color: <?php echo H(OBIB_PRIMARY_FONT_COLOR);?>;
   border: none;
-  background: <?php echo OBIB_PRIMARY_BG;?>;
+  background: <?php echo H(OBIB_PRIMARY_BG);?>;
   font-size: 16px;
   font-weight: bold;
   vertical-align: middle;
@@ -404,9 +404,9 @@ table.buttons {
   background: white;
 }
 table.buttons td {
-  background-color: <?php echo OBIB_ALT2_BG;?>;
+  background-color: <?php echo H(OBIB_ALT2_BG);?>;
   /* Hide from IE5/Mac \*/
-  border-color: <?php echo OBIB_ALT2_BG;?>;
+  border-color: <?php echo H(OBIB_ALT2_BG);?>;
   border-style: outset;
   border-width: 1px;
   /* End hiding */
@@ -418,8 +418,8 @@ table.buttons td {
 }
 table.buttons input {
   border: none;
-  color: <?php echo OBIB_ALT2_FONT_COLOR;?>;
-  background: <?php echo OBIB_ALT2_BG;?>;
+  color: <?php echo H(OBIB_ALT2_FONT_COLOR);?>;
+  background: <?php echo H(OBIB_ALT2_BG);?>;
   padding: 0;
   margin: 0;
   font-weight: bold;
@@ -427,11 +427,11 @@ table.buttons input {
 }
 table.buttons input:hover { text-decoration: underline; }
 table.buttons a {
-  color: <?php echo OBIB_ALT2_FONT_COLOR;?>;
+  color: <?php echo H(OBIB_ALT2_FONT_COLOR);?>;
   text-decoration: none;
 }
 table.buttons a:hover { text-decoration: underline; }
-table.buttons a:visited { color: <?php echo OBIB_ALT2_FONT_COLOR;?>; }
+table.buttons a:visited { color: <?php echo H(OBIB_ALT2_FONT_COLOR);?>; }
 
 div.errorbox {
   border-style: solid;
