@@ -58,13 +58,15 @@ class Search {
     return $ret;
   }
   // for sorting strings longest to shortest
-  function lencmp($a, $b) {
-    $ac = count($a);
-    $bc = count($b);
+  // (static, because it is used as callback array('Search', 'lencmp');
+  //  strlen instead of count, count() on a string is an error since PHP 8)
+  static function lencmp($a, $b) {
+    $ac = strlen($a);
+    $bc = strlen($b);
     if ($ac == $bc) {
       return 0;
     }
-    return $ac > bc ? -1 : +1;
+    return $ac > $bc ? -1 : +1;
   }
   function explodeQuoted($str) {
     $elements=array();
@@ -74,26 +76,26 @@ class Search {
     for($i=0; $i<strlen($str); $i++) {
       if ($q) {
         if ($bs) {
-          $s .= $str{$i};
+          $s .= $str[$i];
           $bs = false;
-        } else if ($str{$i} == "\\") {
+        } else if ($str[$i] == "\\") {
           $bs = true;
-        } else if ($str{$i} == "\"") {
+        } else if ($str[$i] == "\"") {
           $q = false;
         } else {
-          $s .= $str{$i};
+          $s .= $str[$i];
         }
       } else {
-        if ($str{$i} == "\"") {
+        if ($str[$i] == "\"") {
           $q = true;
-        } else if ($str{$i} == " " or $str{$i} == "\t"
-                   or $str{$i} == "\r" or $str{$i} == "\n") {
+        } else if ($str[$i] == " " or $str[$i] == "\t"
+                   or $str[$i] == "\r" or $str[$i] == "\n") {
           if (strlen($s)) {
             $elements[] = $s;
             $s = "";
           }
         } else {
-          $s .= $str{$i};
+          $s .= $str[$i];
         }
       }
     }
