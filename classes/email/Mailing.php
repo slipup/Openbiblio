@@ -72,7 +72,11 @@ if ($MailSet->getMailProcess() == 1) {
 
     $text =  $loc->getText($MailMessages->getMailBodyPlain(), $mailTextVariables); //$mailTextVariables depends of the type of message!
 
-    $mailSuccess = mail($mailAdress, utf8_decode($betreff), $text, $from . "\r\n" . 'Content-type: text/plain; charset=UTF-8' . "\r\n");
+    // Subject as MIME encoded word (RFC 2047) instead of utf8_decode():
+    // utf8_decode() is deprecated since PHP 8.2 and turned umlauts into
+    // raw ISO-8859-1 bytes in the header (characters outside Latin-1 got lost)
+    $betreffKodiert = '=?UTF-8?B?' . base64_encode($betreff) . '?=';
+    $mailSuccess = mail($mailAdress, $betreffKodiert, $text, $from . "\r\n" . 'Content-type: text/plain; charset=UTF-8' . "\r\n");
     if ($mailSuccess == 1) {
         $notice = $noticeSuccess; // set in the relevant file
     } else {
