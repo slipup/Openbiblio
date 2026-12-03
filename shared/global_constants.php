@@ -20,6 +20,13 @@
 #* otherwise install and update are refused.
 define("OBIB_UPGRADE_KEY", "Your_own_Upgrade_Key");
 
+#****************************************************************************
+#* Show error details (SQL, database messages, backtrace with arguments) on
+#* error pages. Only for testing/development: the backtrace can contain
+#* passwords. If false, the details are written to the web server's error log.
+#****************************************************************************
+define("OBIB_SHOW_ERROR_DETAILS", false);
+
 #* OBIB_PWD_FORGOTTEN_KEY is the last key which is used if there are no other ways 
 #* of randomly generating a secure forgotten password code.
 #* (used in the following files 
