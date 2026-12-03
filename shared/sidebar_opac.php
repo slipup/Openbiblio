@@ -65,9 +65,9 @@ $loc2 = new Localize(OBIB_LOCALE,$tab); // for sidebar menu purposes, named loc2
         <div class="info">
           <?php 
           if (OBIB_MBR_ACCOUNT_ONLINE == TRUE && !empty($sess_mbrid)) {
-            echo '<a href="#" class="d-block">'.$sess_mbrFirstName . ' ' . $sess_mbrLastName.'</a>'; 
+            echo '<a href="#" class="d-block">'.H($sess_mbrFirstName) . ' ' . H($sess_mbrLastName).'</a>'; 
           } elseif ($sess_userid > NULL ) {
-            echo '<a href="#" class="d-block">'.$sess_firstName . ' ' . $sess_lastName.'</a>'; 
+            echo '<a href="#" class="d-block">'.H($sess_firstName) . ' ' . H($sess_lastName).'</a>'; 
           } elseif (OBIB_MBR_ACCOUNT_ONLINE == TRUE && empty($sess_mbrid)) {
             echo '<a href="../opac/loginform.php" class="d-block">'.$navLoc->getText("userlogin").'</a>';
           }

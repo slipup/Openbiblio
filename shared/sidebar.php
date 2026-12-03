@@ -35,7 +35,7 @@ $loc2 = new Localize(OBIB_LOCALE,$tab); // for sidebar menu purposes, named loc2
           <img src="../lib/AdminLTE/dist/img/neutral3.png" class="img-circle elevation-2" alt="User Image">
         </div>
         <div class="info">
-          <a href="#" class="d-block"><?php echo $sess_firstName . ' ' . $sess_lastName; ?></a>
+          <a href="#" class="d-block"><?php echo H($sess_firstName) . ' ' . H($sess_lastName); ?></a>
         </div>
       </div>
 
