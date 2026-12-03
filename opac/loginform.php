@@ -6,7 +6,10 @@
 require_once ("../shared/common.php");
 
 $temp_return_page = "";
-if (isset($_GET["RET"])) {
+// Only the known start pages are allowed as return page (as in
+// shared/loginform.php). Before, any address was accepted, e.g.
+// ?RET=https://fremde-seite.example, and used after the next login.
+if (isset($_GET["RET"]) && in_array($_GET["RET"], $pages, true)) {
     $_SESSION["returnPage"] = $_GET["RET"];
 }
 
