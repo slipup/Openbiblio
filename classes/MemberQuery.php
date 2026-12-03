@@ -346,9 +346,41 @@ class MemberQuery extends Query
    */
   function LoginTimeoutMember($username)
   {
-    $sql = $this->mkSQL("update member set pwd_timeout = sysdate() "
+    $sql = $this->mkSQL("update member set pwd_timeout = sysdate(), login_failures = 0 "
                         . "where barcode_nmbr = lower(%Q)", $username);
     return $this->_query($sql, "Error suspending member.");
+  }
+
+  /****************************************************************************
+   * Counts a failed login in the database (not in the session, so the
+   * counter cannot be reset by starting a new session).
+   * @param string $username barcode number of the member
+   * @return int number of failed logins since the last successful login
+   * @access public
+   ****************************************************************************
+   */
+  function addLoginFailure($username)
+  {
+    $sql = $this->mkSQL("update member set login_failures = login_failures + 1 "
+                        . "where barcode_nmbr = lower(%Q)", $username);
+    $this->_query($sql, "Error counting failed login.");
+    $row = $this->select1($this->mkSQL("select login_failures from member "
+                        . "where barcode_nmbr = lower(%Q)", $username));
+    return intval($row["login_failures"]);
+  }
+
+  /****************************************************************************
+   * Resets the counter of failed logins after a successful login.
+   * @param int $mbrid id of the member
+   * @return boolean returns false, if error occurs
+   * @access public
+   ****************************************************************************
+   */
+  function resetLoginFailures($mbrid)
+  {
+    $sql = $this->mkSQL("update member set login_failures = 0 "
+                        . "where mbrid = %N", $mbrid);
+    return $this->_query($sql, "Error resetting failed logins.");
   }
 
   /****************************************************************************

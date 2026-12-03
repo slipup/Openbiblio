@@ -71,23 +71,21 @@ if (str_replace(' ', '', $pwd) == "") {
                 if ($row == false) {
                     $error_found = true;
                     $pageErrors["common"] = "Invalid Login!";
-                     if (!isset($_SESSION["mbrloginAttempts"]) || ($_SESSION["mbrloginAttempts"] == "")) {
-                        $sess_login_attempts = 1;
-                    } else {
-                        $sess_login_attempts = $_SESSION["mbrloginAttempts"] + 1;
-                    }
-                    $_SESSION["mbrloginAttempts"] = $sess_login_attempts;   
+                    # The attempts are counted in the database, not in the session:
+                    # a session counter could be bypassed by sending no cookie.
+                    $login_failures = $mbrQ->addLoginFailure($username);
                     # Suspend userid if there are too many login attempts
-                    if ($sess_login_attempts >= OBIB_LOGIN_ATTEMPTS ) {
+                    if ($login_failures >= OBIB_LOGIN_ATTEMPTS ) {
                         $mbrQ->LoginTimeoutMember($username);
                         $mbrQ->close();
-                        $_SESSION["mbrloginAttempts"] = 0;
                         $_SESSION["loginPage"] = $tab;
                         header("Location: ../shared/timeout.php");
                         exit();
                     }
                 } else {
                     $token = rand(- 10000, 10000);
+                    # Successful login: reset the counter of failed logins
+                    $mbrQ->resetLoginFailures($mbr->getMbrid());
                     $mbrQ->close();
 
                     # **************************************************************************
