@@ -259,7 +259,7 @@ $trans["File doesn't exist"] = "\$text='The specified file is empty or does not 
 $trans["PictureUploadFileUpload"]         = "\$text = 'Image file (jpg, gif, png; max 500kb)\n';";
 $trans["PicUploadSize500"]                = "\$text = 'Please do not upload a file larger than 500kB.\n';";
 $trans["PicUploadExifType"]               = "\$text = 'This file has no correct exif info, only jpg, gif and png are allowed!\n';";
-$trans["PicUploadNoExif"]                 = "\$text = 'Apparently the exif extension for PHP is not installed, can't check image!\n';";
+$trans["PicUploadNoExif"]                 = "\$text = 'Apparently the exif extension for PHP is not installed, can\'t check image!\n';";
 $trans["PicUploadNoDir"]                  = "\$text = 'The directory \'pictures\' in the openbiblio directory cannot be found or the permissions are missing!\n';";
 $trans["PicUploadPictureUploaded"]        = "\$text = 'The file was valid and was successfully uploaded.\n';";
 $trans["PicUploadInfoMedium"]             = "\$text = 'To the media info';";

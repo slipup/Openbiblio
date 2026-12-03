@@ -316,14 +316,14 @@ $trans["Upload Offline Circulation"] = "\$text='Upload Offline Circulation';";
 $trans["Upload"] = "\$text='Upload';";
 $trans["Date:"] = "\$text='Date:';";
 $trans["Command File:"] = "\$text='Command File:';";
-$trans["Bad upload file: Expected a command code, but didn't get one"] = "\$text='Bad upload file: Expected a command code, but didn't get one';";
-$trans["Couldn't check out %item% to %member%: %error%"] = "\$text='Couldn't check out %item% to %member%: %error%';";
-$trans["Couldn't check in %item%: %error%"] = "\$text='Couldn't check in %item%: %error%';";
+$trans["Bad upload file: Expected a command code, but didn't get one"] = "\$text='Bad upload file: Expected a command code, but didn\'t get one';";
+$trans["Couldn't check out %item% to %member%: %error%"] = "\$text='Couldn\'t check out %item% to %member%: %error%';";
+$trans["Couldn't check in %item%: %error%"] = "\$text='Couldn\'t check in %item%: %error%';";
 $trans["Unrecognized command code: %cmd%"] = "\$text='Unrecognized command code: %cmd%';";
 $trans["Command Sheet"] = "\$text='Command Sheet';";
 $trans["Actions which did not produce an error have completed. Think carefully before uploading the same file again, or some circulations may be recorded twice."] = "\$text='Actions that do not produce an error may have been executed. Think carefully before uploading the same file again, or some circulations may be recorded twice.';";
 $trans["Errors"] = "\$text='Errors';";
 $trans["Offline Upload Successful."] = "\$text='Offline Upload Successful.';";
-$trans["Couldn't read file: "] = "\$text='Couldn't read file: ';";
+$trans["Couldn't read file: "] = "\$text='Couldn\'t read file: ';";
 
 ?>

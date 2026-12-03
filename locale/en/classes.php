@@ -201,8 +201,8 @@ $trans["memberAccountQueryErr3"]    = "\$text = 'Error deleting member account i
 #****************************************************************************
 #*  Translation text for class CircQuery
 #****************************************************************************
-$trans["Can't understand date: %err%"]                            = "\$text = 'Can't understand date: %err%';";
-$trans["Won't do checkouts for future dates."]                    = "\$text = 'Won't do checkouts for future dates.';";
+$trans["Can't understand date: %err%"]                            = "\$text = 'Can\'t understand date: %err%';";
+$trans["Won't do checkouts for future dates."]                    = "\$text = 'Won\'t do checkouts for future dates.';";
 $trans["Bad member barcode: %bcode%"]                             = "\$text = 'Bad member barcode: %bcode%';";
 $trans["Member owes fines: checkout not allowed"]                 = "\$text = 'Member owes fines: checkout not allowed';";
 $trans["Member must renew membership before checking out."]       = "\$text = 'Member must renew membership before checking out.';";
@@ -212,14 +212,14 @@ $trans["Item %bcode% is a presentation copy."]                    = "\$text = 'I
 $trans["Item %bcode% is late and cannot be renewed."]             = "\$text = 'Item %bcode% is late and cannot be renewed.';";
 $trans["Item %bcode% is on hold."]                                = "\$text = 'Item %bcode% is on hold.';";
 $trans["Item %bcode% is already checked out to another member."]  = "\$text = 'Item %bcode% is already checked out to another member.';";
-$trans["Item %bcode% isn't out and cannot be renewed."]  	   = "\$text = 'Item %bcode% isn't out and cannot be renewed.';";
+$trans["Item %bcode% isn't out and cannot be renewed."]  	   = "\$text = 'Item %bcode% isn\'t out and cannot be renewed.';";
 $trans["Member has reached checkout limit for this collection."]  = "\$text = 'Member has reached checkout limit for this collection.';";
 $trans["Checkouts are disallowed for this collection."]           = "\$text = 'Checkouts are disallowed for this collection.';";
 $trans["Item is on hold for another member."]                     = "\$text = 'Item is on hold for another member.';";
 $trans["!!!Note : due date is after the end of the membership"] = "\$text = '!!!Note : provided due date is after the end of the membership';";
-$trans["Can't change status to an earlier date on item %bcode%."] = "\$text = 'Can't change status to an earlier date on item %bcode%.';";
-$trans["Can't change status more than once per second on item %bcode%."]  = "\$text = 'Can't change status more than once per second on item %bcode%.';";
-$trans["Won't do checkins for future dates."]                     = "\$text = 'Won't do checkins for future dates.';";
+$trans["Can't change status to an earlier date on item %bcode%."] = "\$text = 'Can\'t change status to an earlier date on item %bcode%.';";
+$trans["Can't change status more than once per second on item %bcode%."]  = "\$text = 'Can\'t change status more than once per second on item %bcode%.';";
+$trans["Won't do checkins for future dates."]                     = "\$text = 'Won\'t do checkins for future dates.';";
 $trans["Late fee (barcode=%barcode%)"]                            = "\$text = 'Late fee (barcode=%barcode%)';";
 
 
