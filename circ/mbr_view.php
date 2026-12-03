@@ -165,10 +165,10 @@ require_once ("../shared/header.php");
 			<td valign="top" class="primary">
                             <?php
                             if ($mbr->getHomePhone() != "") {
-                                echo $loc->getText("mbrViewPhoneHome") . $mbr->getHomePhone() . " ";
+                                echo $loc->getText("mbrViewPhoneHome") . H($mbr->getHomePhone()) . " ";
                             }
                             if ($mbr->getWorkPhone() != "") {
-                                echo "<br />" . $loc->getText("mbrViewPhoneWork") . $mbr->getWorkPhone();
+                                echo "<br />" . $loc->getText("mbrViewPhoneWork") . H($mbr->getWorkPhone());
                             }
                             ?>
                         </td>
