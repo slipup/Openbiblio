@@ -18,6 +18,8 @@ if (count($_POST) == 0 && count($_GET) == 0) {
   header("Location: ../circ/checkin_form.php?reset=Y");
   exit();
 }
+// Also called per link (mbr_view.php): token required
+obibCsrfCheck();
 /*if ($_GET["barcodeNmbr"]) {
     $barcode = trim($_GET["barcodeNmbr"]);
 } else {

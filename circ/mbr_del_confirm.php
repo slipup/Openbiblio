@@ -84,7 +84,7 @@ if (($checkoutCount > 0) or ($holdCount > 0)) {
             <?php echo $loc->getText("mbrDelConfirmMsg", array("name" => $mbrName)); ?>
             <br>
 		<br> <input type="button"
-			onClick="self.location='../circ/mbr_del.php?mbrid=<?php echo H(addslashes(U($mbrid))); ?>&amp;name=<?php echo H(addslashes(U($mbrName))); ?>'"
+			onClick="self.location='../circ/mbr_del.php?mbrid=<?php echo H(addslashes(U($mbrid))); ?>&amp;name=<?php echo H(addslashes(U($mbrName))); ?>&amp;<?php echo obibCsrfParam(); ?>'"
 			value="<?php echo $loc->getText("circDelete"); ?>" class="button"> <input
 			type="submit" value="<?php echo $loc->getText("circCancel"); ?>"
 			class="button">

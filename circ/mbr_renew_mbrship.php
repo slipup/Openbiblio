@@ -13,6 +13,7 @@ require_once("../shared/common.php");
 require_once("../functions/inputFuncs.php");
 require_once("../functions/formatFuncs.php");
 require_once("../shared/logincheck.php");
+obibCsrfCheck(); // changes data on GET: link must carry the CSRF token
 
 require_once("../classes/Member.php");
 require_once("../classes/MemberQuery.php");

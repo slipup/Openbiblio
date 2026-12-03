@@ -8,6 +8,7 @@ $tab = "circulation";
 $nav = "mbr_renew_all";
 $restrictInDemo = true;
 require_once("../shared/logincheck.php");
+obibCsrfCheck(); // changes data on GET: link must carry the CSRF token
 
 require_once("../classes/MemberQuery.php");
 require_once("../classes/BiblioSearchQuery.php");

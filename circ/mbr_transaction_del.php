@@ -8,6 +8,7 @@
   $nav = "account";
   $restrictInDemo = true;
   require_once("../shared/logincheck.php");
+  obibCsrfCheck(); // changes data on GET: link must carry the CSRF token
 
   require_once("../classes/MemberAccountTransaction.php");
   require_once("../classes/MemberAccountQuery.php");

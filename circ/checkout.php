@@ -24,6 +24,8 @@ if (count($_POST) == 0) {
     header("Location: ../circ/index.php");
     exit();
 }
+// Also called per link (renewal in mbr_view.php): token required
+obibCsrfCheck();
 $barcode = trim($_POST["barcodeNmbr"]);
 $mbrid = trim($_POST["mbrid"]);
 $mbrQ = new MemberQuery;

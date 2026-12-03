@@ -299,7 +299,7 @@ require_once ("../shared/header.php");
 # * Renew MemberShip
 # ****************************************************************************
 
-echo $loc->getText("mbrViewRenew1") . "&nbsp;&nbsp;&nbsp;<a href=\"../circ/mbr_renew_mbrship.php?mbrid=$mbrid&length=1\">1</a>&nbsp;&nbsp;&nbsp;<a href=\"../circ/mbr_renew_mbrship.php?mbrid=$mbrid&length=6\">6</a>&nbsp;&nbsp;&nbsp;<a href=\"../circ/mbr_renew_mbrship.php?mbrid=$mbrid&length=12\">12</a>&nbsp;&nbsp;&nbsp;" . $loc->getText("mbrViewRenew2");
+echo $loc->getText("mbrViewRenew1") . "&nbsp;&nbsp;&nbsp;<a href=\"../circ/mbr_renew_mbrship.php?mbrid=$mbrid&amp;" . obibCsrfParam() . "&amp;length=1\">1</a>&nbsp;&nbsp;&nbsp;<a href=\"../circ/mbr_renew_mbrship.php?mbrid=$mbrid&amp;" . obibCsrfParam() . "&amp;length=6\">6</a>&nbsp;&nbsp;&nbsp;<a href=\"../circ/mbr_renew_mbrship.php?mbrid=$mbrid&amp;" . obibCsrfParam() . "&amp;length=12\">12</a>&nbsp;&nbsp;&nbsp;" . $loc->getText("mbrViewRenew2");
 
 ?>
 <br>
@@ -396,7 +396,7 @@ echo $loc->getText("mbrViewRenew1") . "&nbsp;&nbsp;&nbsp;<a href=\"../circ/mbr_r
 		href="javascript:popSecondary('../circ/mbr_print_checkouts.php?mbrid=<?php echo H(addslashes(U($mbrid))); ?>')">[
             <?php echo $loc->getText("mbrPrintCheckouts"); ?>]
         </a> <a
-		href="../circ/mbr_renew_all.php?mbrid=<?php echo HURL($mbrid); ?>">[
+		href="../circ/mbr_renew_all.php?mbrid=<?php echo HURL($mbrid); ?>&amp;<?php echo obibCsrfParam(); ?>">[
             <?php echo $loc->getText("Renew All"); ?>]
         </a>
 	</font>
@@ -481,7 +481,7 @@ echo $loc->getText("mbrViewRenew1") . "&nbsp;&nbsp;&nbsp;<a href=\"../circ/mbr_r
                     <?php echo H($biblio->getDueBackDt()); ?>
                 </td>
 		<td class="primary" valign="top"><a
-			href="../circ/checkout.php?barcodeNmbr=<?php echo HURL($biblio->getBarcodeNmbr()); ?>&amp;mbrid=<?php echo HURL($mbrid); ?>&amp;renewal">
+			href="../circ/checkout.php?barcodeNmbr=<?php echo HURL($biblio->getBarcodeNmbr()); ?>&amp;mbrid=<?php echo HURL($mbrid); ?>&amp;renewal&amp;<?php echo obibCsrfParam(); ?>">
                         <?php echo $loc->getText("Renew item"); ?>
                     </a>
                     <?php
@@ -499,7 +499,7 @@ echo $loc->getText("mbrViewRenew1") . "&nbsp;&nbsp;&nbsp;<a href=\"../circ/mbr_r
                     <?php echo H($biblio->getDaysLate()); ?>
                 </td>
 		<td class="primary" valign="top"><a
-			href="../circ/shelving_cart.php?barcodeNmbr=<?php echo HURL($biblio->getBarcodeNmbr()); ?>">
+			href="../circ/shelving_cart.php?barcodeNmbr=<?php echo HURL($biblio->getBarcodeNmbr()); ?>&amp;<?php echo obibCsrfParam(); ?>">
                         <?php echo $loc->getText("To Shelving Cart"); ?>
                     </a></td>
 	</tr>
