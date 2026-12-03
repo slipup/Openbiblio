@@ -8,14 +8,17 @@ require_once("../shared/common.php");
 require_once('../classes/Report.php');
 require_once('../classes/Params.php');
 
-if (isset($_REQUEST['tab'])) {
-  $tab = $_REQUEST['tab'];
+// $tab decides which access rights logincheck.php checks, so it must not
+// come from the request. Before, ?tab=circulation (or any other value) let
+// staff without report rights print reports, and ?tab=opac skipped the
+// login check completely. The offline command sheet belongs to circulation
+// (link in circ/offline.php), all other layouts print reports.
+if (isset($_REQUEST['name']) && $_REQUEST['name'] == 'offline_commands') {
+  $tab = 'circulation';
 } else {
   $tab = 'reports';
 }
-if ($tab != 'opac') {
-  require_once("../shared/logincheck.php");
-}
+require_once("../shared/logincheck.php");
 
 // Allow only php-files from '../layouts/', '../layouts/default' for inclusion:
 $layout_dir = "../layouts/";

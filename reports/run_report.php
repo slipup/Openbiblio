@@ -10,11 +10,11 @@ require_once("../classes/Table.php");
 require_once("../classes/Localize.php");
 $loc = new Localize(OBIB_LOCALE, "reports");
 
+// Always "reports": logincheck.php checks the access rights by $tab. Before,
+// $tab came from the request, so a staff member without report rights could
+// run every report with e.g. ?tab=circulation.
 $tab = "reports";
 $nav = "results";
-if (isset($_REQUEST['tab'])) {
-    $tab = $_REQUEST['tab'];
-}
 if (isset($_REQUEST['nav'])) {
     $nav = $_REQUEST['nav'];
 }
