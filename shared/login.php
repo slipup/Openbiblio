@@ -117,6 +117,9 @@ if (str_replace(' ','',$pwd) == "") {
 #*  Redirect back to form if error occured
 #****************************************************************************
 if ($error_found == true) {
+    # Wait a moment after a failed login (wrong password or unknown user),
+    # so passwords cannot be tried quickly one after another.
+    sleep(2);
     $_SESSION["postVars"] = $_POST;
     $_SESSION["pageErrors"] = $pageErrors;
     header("Location: ../shared/loginform.php");
