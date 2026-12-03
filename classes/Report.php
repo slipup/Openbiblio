@@ -69,8 +69,14 @@ class Report
     {
         $this->name = $name;
         $re = '/^[-_A-Za-z0-9]+$/'; # To avoid quoting distopia.
-        assert(preg_match($re, $cache["type"]));
+        // A real check instead of assert(): assertions are usually switched
+        // off on production servers (zend.assertions = -1), then a type like
+        // "../../install/install" would have included any PHP file.
+        if (!isset($cache["type"]) || !is_string($cache["type"]) || !preg_match($re, $cache["type"])) {
+            return new ObibError('Invalid report type.');
+        }
         $fname = '../reports/defs/' . $cache['type'];
+        $err = new ObibError('Unknown report type.');
         if (is_readable($fname . '.php')) {
             $err = $this->_load_php_e($cache['type'], $fname . '.php');
         } elseif (is_readable($fname . '.rpt')) {

@@ -365,7 +365,11 @@ class PDF
     {
         global $PDF_font;
         $re = '/^[-_A-Za-z0-9]+$/'; # To avoid quoting distopia.
-        assert(preg_match($re, $name));
+        // A real check instead of assert() (assertions are usually switched
+        // off on production servers): the name becomes part of a file path.
+        if (!is_string($name) || !preg_match($re, $name)) {
+            $this->Error('Invalid font name.');
+        }
         $fname = $this->_getfontpath() . $name . '.php';
         $PDF_font = false;
         @include_once($fname);
