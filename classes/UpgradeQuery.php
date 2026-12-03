@@ -7,10 +7,6 @@ require_once("../classes/InstallQuery.php");
 
 class UpgradeQuery extends InstallQuery {
 
-  function UpgradeQuery() {
-    # Call query constructor so database connection gets made
-    $this->Query();
-  }
   function insertBiblioFields($tag, $subFieldCd, 
                               $fromTablePrfx, $toTablePrfx,  $colName){
     $sql = "insert into ".$toTablePrfx."biblio_field"
