@@ -102,7 +102,8 @@ if (file_exists($_FILES["usmarc_data"]["tmp_name"])) {
         }
         echo '<hr /><h3>' . $loc->getText("MarcUploadRawData") . '</h3>';
         echo '<pre>';
-        readfile($_FILES["usmarc_data"]["tmp_name"]);
+        // escaped: the file content is shown as text, not as HTML
+        echo H(file_get_contents($_FILES["usmarc_data"]["tmp_name"]));
         echo '</pre>';
     } else {
         $bq = new BiblioQuery();
