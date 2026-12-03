@@ -100,6 +100,12 @@
       $sortBy = "title";
     }
   }
+  // Only "author" and "title" are valid. Before, any value was printed into a
+  // JavaScript link (changePage) and could run script code (XSS), and it was
+  // also used as column name in "order by".
+  if ($sortBy != "author" && $sortBy != "title") {
+    $sortBy = "title";
+  }
   $searchText = trim($_POST["searchText"]);
   # remove redundant whitespace
   $searchText = preg_replace('/\s+/', " ", $searchText);
@@ -215,7 +221,7 @@ function changePage(page,sort)
 <form name="changePageForm" method="POST" action="../shared/biblio_search.php">
   <input type="hidden" name="searchType" value="<?php echo H($_POST["searchType"]);?>">
   <input type="hidden" name="searchText" value="<?php echo H($_POST["searchText"]);?>">
-  <input type="hidden" name="sortBy" value="<?php echo H($_POST["sortBy"]);?>">
+  <input type="hidden" name="sortBy" value="<?php echo H($sortBy);?>">
   <input type="hidden" name="lookup" value="<?php echo H($lookup);?>">
   <input type="hidden" name="page" value="1">
   <input type="hidden" name="tab" value="<?php echo H($tab);?>">
