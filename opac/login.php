@@ -89,6 +89,12 @@ if (str_replace(' ', '', $pwd) == "") {
                     $mbrQ->close();
 
                     # **************************************************************************
+                    # * New session id after a successful login (protection against
+                    # * session fixation: an id known before the login becomes worthless)
+                    # **************************************************************************
+                    session_regenerate_id(true);
+
+                    # **************************************************************************
                     # * Destroy form values and errors and reset signon variables
                     # **************************************************************************
                     unset($_SESSION["postVars"]);
