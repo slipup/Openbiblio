@@ -24,6 +24,25 @@ define("MAIN_LOCALE",   "de"); // de oder en
  *********************************************************************************
  */
 define("OBIB_BASE_URL", "");
+
+/*********************************************************************************
+ *  Upgrade-Schlüssel für Installation und Update (install/).
+ *  PFLICHTANGABE: mindestens 12 Zeichen, nicht "Your_own_Upgrade_Key",
+ *  sonst werden Installation und Update verweigert.
+ *  Upgrade key for install and update. REQUIRED: at least 12 characters.
+ *********************************************************************************
+ */
+define("OBIB_UPGRADE_KEY", "Your_own_Upgrade_Key");
+
+/*********************************************************************************
+ *  Fehlerdetails (SQL, Datenbankmeldungen, Backtrace) auf Fehlerseiten anzeigen.
+ *  Nur zum Testen auf true setzen: der Backtrace kann Passwörter enthalten.
+ *  Bei false stehen die Details im Fehlerprotokoll des Webservers.
+ *  Show error details on error pages (testing only). If false, they are
+ *  written to the web server's error log.
+ *********************************************************************************
+ */
+define("OBIB_SHOW_ERROR_DETAILS", false);
 /*********************************************************************************
  *  /\                                                                      /\
  *  ||                                                                      ||

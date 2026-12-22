@@ -326,11 +326,13 @@ mysql> <b>show databases;</b>
 				Sie wird für die Links in E-Mails (z.&nbsp;B. "Passwort vergessen")
 				verwendet. Ohne gültige Adresse (beginnt mit http:// oder https://)
 				zeigt OpenBiblio nur einen Hinweis an und startet nicht.</li>
-            <li id="step13">Bearbeiten sie die Datei global_constants.php
-				(befindet sich im Verzeichnis shared von openbiblio) mit einem
-				Texteditor ihrer Wahl. Ändern sie folgende zwei Konstanten nach Ihrer Wahl:<br/>
+            <li id="step13">Tragen Sie in derselben Datei database_constants.php
+				einen eigenen Upgrade-Schlüssel ein:<br/>
                                 --> OBIB_UPGRADE_KEY<br />
-                                --> OBIB_PWD_FORGOTTEN_KEY<br />
+				Alle installationsabhängigen Einstellungen (Datenbank, Adresse,
+				Upgrade-Schlüssel, Fehlerdetails) stehen in database_constants.php.
+				Die übrigen Programmdateien, auch shared/global_constants.php,
+				können bei einem Update einfach ersetzt werden.<br />
 				<strong>Pflicht:</strong> OBIB_UPGRADE_KEY muss mindestens 12 Zeichen
 				lang sein und darf nicht "Your_own_Upgrade_Key" lauten. Sonst
 				verweigern Installation und Update den Dienst. Der Schlüssel wird
@@ -427,7 +429,9 @@ mysql> <b>show databases;</b>
 				Sie dazu die MySQL Dokumentation für eine Anleitung. (mysqldump
 				benutzen)</li>
             <li>Zum Updaten wird der Upgrade-Key benötigt, welcher unter der Konstante 
-                                OBIB_UPGRADE_KEY in der Datei ../shared/global_constants.php hinterlegt ist.</li>
+                                OBIB_UPGRADE_KEY in der Datei database_constants.php hinterlegt ist.
+                                Bis Version 0.8.3a stand er in shared/global_constants.php; tragen Sie
+                                ihn beim Update in database_constants.php ein.</li>
             <li>Updaten Sie die OpenBiblio-Datenbank-Tabellen, indem Sie das
 				Konversions-Tool nutzen, welches sie unter <a
 				href="http://localhost/openbiblio/install/index.php">http://localhost/openbiblio/install/index.php</a>

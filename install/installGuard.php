@@ -51,14 +51,14 @@ function obibShowWeakKeyHint()
 {
     echo '<p><font class="error">Please set your own upgrade key first. / '
        . 'Bitte zuerst einen eigenen Upgrade-Schl&uuml;ssel festlegen.</font></p>';
-    echo '<p>In shared/global_constants.php: <code>define("OBIB_UPGRADE_KEY", "...");</code><br>'
+    echo '<p>In database_constants.php: <code>define("OBIB_UPGRADE_KEY", "...");</code><br>'
        . 'At least 12 characters, not "Your_own_Upgrade_Key". / '
        . 'Mindestens 12 Zeichen, nicht "Your_own_Upgrade_Key".</p>';
 }
 
 /**********************************************************************************
  * Returns true if $given matches OBIB_UPGRADE_KEY
- * (set in shared/global_constants.php).
+ * (set in database_constants.php).
  **********************************************************************************/
 function obibUpgradeKeyValid($given)
 {

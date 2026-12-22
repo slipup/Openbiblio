@@ -37,14 +37,14 @@
 
   #************************************************************************************
   #* A fresh install deletes all data and creates the admin user admin/admin.
-  #* Therefore the upgrade key (OBIB_UPGRADE_KEY in shared/global_constants.php)
+  #* Therefore the upgrade key (OBIB_UPGRADE_KEY in database_constants.php)
   #* is required, as for an update.
   #************************************************************************************
   $upgradekey = obibPostedUpgradeKey();
   if (!obibUpgradeKeyValid($upgradekey)) {
     echo '<p><font class="error">Wrong upgrade key. / Falscher Upgrade-Schl&uuml;ssel.</font></p>';
-    echo '<p>The key is set in OBIB_UPGRADE_KEY in shared/global_constants.php. / '
-       . 'Der Schl&uuml;ssel steht in OBIB_UPGRADE_KEY in shared/global_constants.php.</p>';
+    echo '<p>The key is set in OBIB_UPGRADE_KEY in database_constants.php. / '
+       . 'Der Schl&uuml;ssel steht in OBIB_UPGRADE_KEY in database_constants.php.</p>';
     echo '<p><a href="../install/index.php">Back / Zur&uuml;ck</a></p>';
     include("../install/footer.php");
     exit();

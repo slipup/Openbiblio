@@ -317,10 +317,12 @@ mysql> <b>show databases;</b>
 				It is used for links in e-mails (e.g. "password forgotten"). Without
 				a valid address (starting with http:// or https://) OpenBiblio only
 				shows a notice and does not start.</li>
-                        <li id="step13">Edit the file global_constants.php (located in the shared directory of openbiblio) 
-                                with a text editor of your choice. Change the following two constants according to your choice:<br />
-                                --> OBIB_UPGRADE_KEY 
-                                --> OBIB_PWD_FORGOTTEN_KEY<br />
+                        <li id="step13">Set your own upgrade key in the same file database_constants.php:<br />
+                                --> OBIB_UPGRADE_KEY<br />
+				All installation-specific settings (database, address, upgrade key,
+				error details) are in database_constants.php. All other program
+				files, including shared/global_constants.php, can simply be
+				replaced on an update.<br />
 				<strong>Required:</strong> OBIB_UPGRADE_KEY must have at least 12
 				characters and must not be "Your_own_Upgrade_Key", otherwise install
 				and update are refused. The key is asked for during the install and
@@ -418,7 +420,9 @@ Translated with DeepL.com (free version)
 			<li>Backup your database. See your MySQL documentation for
 				instructions. (use mysqldump)</li>
                         <li>The upgrade key, which is stored under the constant OBIB_UPGRADE_KEY 
-                                in the file ../shared/global_constants.php, is required for updating.</li>
+                                in the file database_constants.php, is required for updating.
+                                Up to version 0.8.3a it was in shared/global_constants.php; add it to
+                                database_constants.php when updating.</li>
 			<li>Update your OpenBiblio database tables by using the
 				conversion tool located at <a
 				href="http://localhost/openbiblio/install/index.php">http://localhost/openbiblio/install/index.php</a>,

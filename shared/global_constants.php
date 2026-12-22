@@ -6,36 +6,24 @@
 
 /**
  * **************************************************************************
- * 
- * You must set these system constants!
- * 
+ * Installation-specific settings (upgrade key, error details, ...) are set
+ * in database_constants.php, so that this file can simply be replaced on
+ * every update. The defaults below only apply if database_constants.php
+ * does not set a value (e.g. an older database_constants.php).
  * ***************************************************************************
  */
-#* OBIB_UPGRADE_KEY is necessary to start an upgrade of openbiblio
-#* used in the following files
-#* - install/index.php
-#* - install/upgradeSettings.php
-#* - install/install.php, install/update.php
-#* REQUIRED: at least 12 characters and not "Your_own_Upgrade_Key",
-#* otherwise install and update are refused.
-define("OBIB_UPGRADE_KEY", "Your_own_Upgrade_Key");
-
-#****************************************************************************
-#* Show error details (SQL, database messages, backtrace with arguments) on
-#* error pages. Only for testing/development: the backtrace can contain
-#* passwords. If false, the details are written to the web server's error log.
-#****************************************************************************
-define("OBIB_SHOW_ERROR_DETAILS", false);
-
-#* OBIB_PWD_FORGOTTEN_KEY is the last key which is used if there are no other ways 
-#* of randomly generating a secure forgotten password code.
-#* (used in the following files 
-#* - admin/staff_pwd_forget.php and
-#* - opac/mbr_pwd_forget.php)
-define("OBIB_PWD_FORGOTTEN_KEY", "Cofz4#3HuR=8y3"); // at least 12 characters
-
-
-/* END for setting your own constants */
+require_once(__DIR__ . '/../database_constants.php');
+if (!defined('OBIB_UPGRADE_KEY')) {
+    // empty = no key: install and update are refused until it is set
+    define('OBIB_UPGRADE_KEY', '');
+}
+if (!defined('OBIB_SHOW_ERROR_DETAILS')) {
+    define('OBIB_SHOW_ERROR_DETAILS', false);
+}
+if (!defined('OBIB_PWD_FORGOTTEN_KEY')) {
+    // only used if no secure random source is available
+    define('OBIB_PWD_FORGOTTEN_KEY', 'Cofz4#3HuR=8y3');
+}
 
 
 

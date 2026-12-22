@@ -9,7 +9,7 @@ class FatalHandler {
 
   /* Error details (SQL, database message, backtrace with arguments) are only
    * shown on the page if OBIB_SHOW_ERROR_DETAILS is true (see
-   * shared/global_constants.php). Otherwise they are written to the server's
+   * database_constants.php). Otherwise they are written to the server's
    * error log: the backtrace contains the arguments of every function call,
    * e.g. passwords during login, and the SQL shows the database structure. */
   function showDetails() {

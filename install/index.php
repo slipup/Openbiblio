@@ -126,7 +126,7 @@ for more details.
                     <tr>
                         <td style="padding: 5px"><font class="primary">Upgrade key:</font></td>
                         <td style="padding: 5px"><input type="password" name="upgradekey" value="">
-                            <br><small>OBIB_UPGRADE_KEY (shared/global_constants.php)</small></td>
+                            <br><small>OBIB_UPGRADE_KEY (database_constants.php)</small></td>
                     </tr>
                     <tr>
                         <td style="padding: 5px" rowspan="2" valign="top"><font
@@ -176,7 +176,7 @@ for more details.
             if ($upgrade <= 9) {
             #***************************************************************
             #* Upgrade only for administrators with upgrade key
-            #* The upgrade key OBIB_UPGRADE_KEY is set in the shared/global_settings.php file.
+            #* The upgrade key OBIB_UPGRADE_KEY is set in the database_constants.php file.
             #* and should be set individually
             #***************************************************************
             echo '<br /><br /><h2>' . $loc->getText('MaintenanceAccess') . '</h2>'; 
