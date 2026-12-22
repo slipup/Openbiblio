@@ -66,6 +66,7 @@ class Theme {
   var $_tablePaddingError = "";
   var $_logoHeight = 110;
   var $_logoHeightError = "";
+  var $_logoPosition = "sidebar";
 
   /****************************************************************************
    * @return boolean true if data is valid, otherwise false.
@@ -311,6 +312,9 @@ class Theme {
   function getBorderWidth() {
     return $this->_borderWidth;
   }
+  function getLogoPosition() {
+    return $this->_logoPosition;
+  }
   function getLogoHeight() {
     return $this->_logoHeight;
   }
@@ -508,6 +512,11 @@ class Theme {
   }
   function setBorderWidth($value) {
     $this->_borderWidth = trim($value ?? '');
+  }
+  function setLogoPosition($value) {
+    // only known values, everything else becomes the default
+    $value = trim((string) ($value ?? ''));
+    $this->_logoPosition = in_array($value, array("sidebar", "header"), true) ? $value : "sidebar";
   }
   function setLogoHeight($value) {
     $this->_logoHeight = trim((string) ($value ?? ''));

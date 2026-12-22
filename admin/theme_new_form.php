@@ -83,6 +83,7 @@
     $postVars["borderWidth"] = $theme->getBorderWidth();
     $postVars["tablePadding"] = $theme->getTablePadding();
     $postVars["logoHeight"] = $theme->getLogoHeight();
+    $postVars["logoPosition"] = $theme->getLogoPosition();
 
     $themeQ->close();
   }

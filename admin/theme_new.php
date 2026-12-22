@@ -85,6 +85,8 @@
   $_POST["tablePadding"] = $theme->getTablePadding();
   $theme->setLogoHeight($_POST["logoHeight"] ?? "");
   $_POST["logoHeight"] = $theme->getLogoHeight();
+  $theme->setLogoPosition($_POST["logoPosition"] ?? "");
+  $_POST["logoPosition"] = $theme->getLogoPosition();
 
   if (!$theme->validateData()) {
     $pageErrors["themeName"] = $theme->getThemeNameError();

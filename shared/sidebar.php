@@ -15,7 +15,8 @@ $loc2 = new Localize(OBIB_LOCALE,$tab); // for sidebar menu purposes, named loc2
 ?>
 
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
-    <!-- Brand Logo -->
+    <!-- Brand Logo (only if it is not shown in the header, admin -> Layout) -->
+    <?php if (OBIB_LOGO_POSITION != "header") { ?>
     <a href="<?php echo H(OBIB_OPAC_URL); ?>" class="brand-link obib-brand">
         <?php 
 
@@ -26,6 +27,7 @@ $loc2 = new Localize(OBIB_LOCALE,$tab); // for sidebar menu purposes, named loc2
         ?>
       <span class="brand-text font-weight-light"><?php // echo OBIB_LIBRARY_NAME ?>&nbsp;</span>
     </a>
+    <?php } ?>
 
     <!-- Sidebar -->
     <div class="sidebar">

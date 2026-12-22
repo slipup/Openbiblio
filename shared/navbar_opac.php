@@ -10,6 +10,9 @@
     </ul>
 
     <h1 class="brand-text font-weight-light" style="margin: auto; font-size: 24px; font-weight: 700; color: <?php echo OBIB_ALT2_BG ?>;">
+      <?php if (OBIB_LIBRARY_IMAGE_URL != "" && OBIB_LOGO_POSITION == "header") { ?>
+        <img src="<?php echo H(OBIB_LIBRARY_IMAGE_URL); ?>" alt="" class="obib-header-logo">
+      <?php } ?>
       <?php echo OBIB_LIBRARY_NAME ?>
     </h1>
 

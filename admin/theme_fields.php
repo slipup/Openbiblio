@@ -207,6 +207,18 @@ if (! isset($postVars["titleAlign"])) {
       <br><small><?php echo $loc->getText("adminTheme_LogoHeightHint"); ?></small>
     </td>
   </tr>
+  <tr>
+    <td style="white-space:nowrap;" class="primary">
+      <?php echo $loc->getText("adminTheme_LogoPosition"); ?>
+    </td>
+    <td colspan="4" valign="top" class="primary">
+      <select name="logoPosition">
+        <option value="sidebar"<?php if (($postVars["logoPosition"] ?? "sidebar") == "sidebar") echo " selected"; ?>><?php echo $loc->getText("adminTheme_LogoPosition_sidebar"); ?></option>
+        <option value="header"<?php if (($postVars["logoPosition"] ?? "sidebar") == "header") echo " selected"; ?>><?php echo $loc->getText("adminTheme_LogoPosition_header"); ?></option>
+      </select>
+      <br><small><?php echo $loc->getText("adminTheme_LogoPositionHint"); ?></small>
+    </td>
+  </tr>
 
   <tr>
     <td align="center" colspan="5" class="primary">

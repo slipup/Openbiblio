@@ -501,6 +501,8 @@ class UpgradeQuery extends InstallQuery {
     $columns = array(
       // height of the library logo in pixels
       'logo_height' => 'SMALLINT NOT NULL DEFAULT 110',
+      // where the library logo is shown: sidebar or header
+      'logo_position' => "VARCHAR(10) NOT NULL DEFAULT 'sidebar'",
     );
     foreach ($columns as $column => $definition) {
       if (!$this->columnExists($prfx . 'theme', $column)) {

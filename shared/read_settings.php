@@ -120,5 +120,6 @@ define("OBIB_BORDER_COLOR", $theme->getBorderColor());
 define("OBIB_BORDER_WIDTH", $theme->getBorderWidth());
 define("OBIB_PADDING", $theme->getTablePadding());
 define("OBIB_LOGO_HEIGHT", (int) $theme->getLogoHeight());
+define("OBIB_LOGO_POSITION", $theme->getLogoPosition());
 
 ?>

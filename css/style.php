@@ -748,4 +748,11 @@ div.errorbox li { margin-left: 0 }
 .sidebar-collapse .main-sidebar:not(:hover) > .brand-link.obib-brand .brand-image.obib-logo {
   max-height: 33px;
 }
+/* Library logo in the header, left of the library name (admin -> Layout) */
+.main-header .obib-header-logo {
+  max-height: <?php echo defined('OBIB_LOGO_HEIGHT') ? (int) OBIB_LOGO_HEIGHT : 110; ?>px;
+  width: auto;
+  vertical-align: middle;
+  margin-right: .6rem;
+}
 
