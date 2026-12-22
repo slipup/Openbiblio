@@ -185,7 +185,9 @@ $pages = array(
     'reports' => '../reports/index.php',
 );
 
-require_once('../database_constants.php');
+// installation-specific settings (database_constants.php, copied from
+// database_constants.example.php); shows a notice if the file is missing
+require_once(__DIR__ . '/configLoader.php');
 
 /****************************************************************************
  * OBIB_BASE_URL must be set in database_constants.php (address of this

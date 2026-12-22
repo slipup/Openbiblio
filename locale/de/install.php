@@ -55,7 +55,7 @@ $trans["indexStep"]             = "\$text='Schritt';";
 $trans["indexInstInstr"]        = "\$text='der Installationsanleitung';";
 $trans["indexInstr1"]           = "\$text='Erstellen Sie die OpenBiblio Datenbank';";
 $trans["indexInstr2"]           = "\$text='Erstellen Sie den OpenBiblio Datenbank-Benutzer';";
-$trans["indexInstr3"]           = "\$text='Updaten Sie openbibilio/database_constants.php mit dem angelegeten Datenbank-Benutzername und Kennwort';";
+$trans["indexInstr3"]           = "\$text='Kopieren Sie openbiblio/database_constants.example.php nach openbiblio/database_constants.php und tragen Sie dort den angelegten Datenbank-Benutzernamen und das Kennwort ein';";
 $trans["indexInstr4"]           = "\$text='Schauen Sie für mehr Details auch';";
 $trans["indexInstr5"]           = "\$text='die Installationsanleitung';";
 $trans["indexInstr6"]           = "\$text='an.';";

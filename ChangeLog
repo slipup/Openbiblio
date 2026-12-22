@@ -13,6 +13,11 @@ WICHTIG beim Update:
   database_constants.php (nicht mehr in shared/global_constants.php). Bitte
   den eigenen Schlüssel dort eintragen. shared/global_constants.php kann
   danach bei jedem Update einfach ersetzt werden.
+* database_constants.php ist nicht mehr Teil des Programmpakets. Mitgeliefert
+  wird nur die Vorlage database_constants.example.php. Bei einer
+  Neuinstallation die Vorlage nach database_constants.php kopieren; bei einem
+  Update die vorhandene database_constants.php behalten. Fehlt die Datei,
+  zeigt OpenBiblio einen Hinweis.
 
 Layout:
 * Das Bibliothekslogo wird in der Seitenleiste groß und lesbar angezeigt
@@ -44,6 +49,11 @@ IMPORTANT when updating:
   database_constants.php (no longer in shared/global_constants.php). Please
   set your own key there. shared/global_constants.php can then simply be
   replaced on every update.
+* database_constants.php is no longer part of the distribution; only the
+  template database_constants.example.php is included. For a new install,
+  copy the template to database_constants.php; when updating, keep your
+  existing database_constants.php. If the file is missing, OpenBiblio shows a
+  notice.
 
 Layout:
 * The library logo is shown large and readable in the sidebar (before: 33

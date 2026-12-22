@@ -315,8 +315,11 @@ mysql> <b>show databases;</b>
 			<li id="step11">Kopieren Sie das openbiblio-Verzeichnis und
 				seinen gesamten Inhalt in das htdocs-Verzeichnis oder einen
 				Unterordner ihres htdocs-Verzeichnis ihres Webservers.</li>
-			<li id="step12">Bearbeiten sie die Datei database_constants.php
-				(befindet sich im Hauptverzeichniss von openbiblio) mit einem
+			<li id="step12">Kopieren Sie die Vorlage database_constants.example.php
+				nach database_constants.php (beide im Hauptverzeichnis von
+				openbiblio). database_constants.php gehört nicht zum Programmpaket
+				und wird bei einem Update nicht überschrieben. Bearbeiten Sie
+				database_constants.php mit einem
 				Texteditor ihrer Wahl. Ändern sie den Username und das Passwort auf
 				den neu erstellten MySQL-Benutzer und dessen Passwort (den sie im
 				vorigen Schritt erstellt haben).<br />

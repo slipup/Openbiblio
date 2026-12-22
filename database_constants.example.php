@@ -1,5 +1,13 @@
 <?php
 /*********************************************************************************
+ *  VORLAGE: Kopieren Sie diese Datei nach database_constants.php (im selben
+ *  Ordner) und tragen Sie dort Ihre Einstellungen ein. database_constants.php
+ *  gehört nicht zum Programmpaket und wird bei einem Update nicht
+ *  überschrieben.
+ *  TEMPLATE: copy this file to database_constants.php (same directory) and
+ *  enter your settings there. database_constants.php is not part of the
+ *  distribution and is not overwritten by an update.
+ *********************************************************************************
  *
  *                           A C H T U N G !
  *

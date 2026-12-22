@@ -75,7 +75,8 @@ script.
 		href="../install_instructions.html#step5">step 5</a> of the install
 		instructions)
 	</li>
-	<li>update openbiblio/database_constants.php with your new database
+	<li>copy openbiblio/database_constants.example.php to
+		openbiblio/database_constants.php and update it with your new database
 		username and password (<a href="../install_instructions.html#step8">step
 			8</a> of the install instructions)
 	</li>

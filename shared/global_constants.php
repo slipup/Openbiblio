@@ -12,7 +12,7 @@
  * does not set a value (e.g. an older database_constants.php).
  * ***************************************************************************
  */
-require_once(__DIR__ . '/../database_constants.php');
+require_once(__DIR__ . '/configLoader.php');
 if (!defined('OBIB_UPGRADE_KEY')) {
     // empty = no key: install and update are refused until it is set
     define('OBIB_UPGRADE_KEY', '');
