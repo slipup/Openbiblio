@@ -7,14 +7,17 @@
       </li>
       <?php } ?>
       <li class="nav-item d-none d-sm-inline-block">
-        <a href="../home/index.php" class="nav-link">Home</a>
+        <?php // target of "Home": staff area or OPAC (admin -> Layout) ?>
+        <a href="<?php echo OBIB_OPAC_HOME_LINK == "opac" ? "../opac/index.php" : "../home/index.php"; ?>" class="nav-link">Home</a>
       </li>
       <?php if (OBIB_OPAC_SIDEBAR == "N") {
         // Without the sidebar its links are shown here (admin -> Layout)
       ?>
+      <?php if (OBIB_OPAC_HOME_LINK != "opac") { // otherwise "Home" already leads there ?>
       <li class="nav-item">
         <a href="../opac/index.php" class="nav-link"><i class="fas fa-search mr-1"></i><?php echo $navLoc->getText("catalogSearch"); ?></a>
       </li>
+      <?php } ?>
       <?php if (OBIB_MBR_ACCOUNT_ONLINE == TRUE && !empty($_SESSION["mbrid"])) { ?>
       <li class="nav-item">
         <a href="../opac/mbr_account.php?mbrid=<?php echo HURL($_SESSION["mbrid"]); ?>" class="nav-link"><i class="fas fa-user mr-1"></i><?php echo $navLoc->getText("memberaccount"); ?></a>

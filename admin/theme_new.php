@@ -85,6 +85,8 @@
   $_POST["tablePadding"] = $theme->getTablePadding();
   $theme->setLogoHeight($_POST["logoHeight"] ?? "");
   $_POST["logoHeight"] = $theme->getLogoHeight();
+  $theme->setOpacHomeLink($_POST["opacHomeLink"] ?? "");
+  $_POST["opacHomeLink"] = $theme->getOpacHomeLink();
   $theme->setOpacSidebar($_POST["opacSidebar"] ?? "");
   $_POST["opacSidebar"] = $theme->getOpacSidebar();
   $theme->setMenuSearch($_POST["menuSearch"] ?? "");

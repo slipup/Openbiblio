@@ -120,6 +120,7 @@ define("OBIB_BORDER_COLOR", $theme->getBorderColor());
 define("OBIB_BORDER_WIDTH", $theme->getBorderWidth());
 define("OBIB_PADDING", $theme->getTablePadding());
 define("OBIB_LOGO_HEIGHT", (int) $theme->getLogoHeight());
+define("OBIB_OPAC_HOME_LINK", $theme->getOpacHomeLink());
 define("OBIB_OPAC_SIDEBAR", $theme->getOpacSidebar());
 define("OBIB_MENU_SEARCH", $theme->getMenuSearch());
 define("OBIB_LOGO_POSITION", $theme->getLogoPosition());

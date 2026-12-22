@@ -84,6 +84,9 @@ class ThemeQuery extends Query {
     if (isset($array["logo_height"])) {
       $theme->setLogoHeight($array["logo_height"]);
     }
+    if (isset($array["opac_home_link"])) {
+      $theme->setOpacHomeLink($array["opac_home_link"]);
+    }
     if (isset($array["opac_sidebar"])) {
       $theme->setOpacSidebar($array["opac_sidebar"]);
     }
@@ -117,10 +120,10 @@ class ThemeQuery extends Query {
                         . "alt2_bg, alt2_font_face, alt2_font_size, "
                         . "alt2_font_color, alt2_link_color, alt2_font_bold, "
                         . "border_color, border_width, table_padding, "
-                        . "logo_height, logo_position, menu_search, opac_sidebar) "
+                        . "logo_height, logo_position, menu_search, opac_sidebar, opac_home_link) "
                         . "values (%Q, %Q, %Q, %N, %Q, %Q, %Q, %Q, %Q, "
                         . " %N, %Q, %Q, %Q, %Q, %Q, %N, %Q, %Q, %Q, %Q, %N, "
-                        . " %Q, %Q, %Q, %Q, %N, %N, %N, %Q, %Q, %Q) ",
+                        . " %Q, %Q, %Q, %Q, %N, %N, %N, %Q, %Q, %Q, %Q) ",
                         $theme->getThemeName(), $theme->getTitleBg(),
                         $theme->getTitleFontFace(), $theme->getTitleFontSize(),
                         $theme->getTitleFontBold() ? "Y" : "N",
@@ -136,7 +139,7 @@ class ThemeQuery extends Query {
                         $theme->getAlt2LinkColor(),
                         $theme->getAlt2FontBold() ? "Y" : "N",
                         $theme->getBorderColor(), $theme->getBorderWidth(),
-                        $theme->getTablePadding(), $theme->getLogoHeight(), $theme->getLogoPosition(), $theme->getMenuSearch(), $theme->getOpacSidebar());
+                        $theme->getTablePadding(), $theme->getLogoHeight(), $theme->getLogoPosition(), $theme->getMenuSearch(), $theme->getOpacSidebar(), $theme->getOpacHomeLink());
 
     return $this->_query($sql, "Error inserting new library look and feel theme.");
   }
@@ -163,7 +166,7 @@ class ThemeQuery extends Query {
                         . " alt2_font_color=%Q, alt2_link_color=%Q, "
                         . " alt2_font_bold=%Q, border_color=%Q, "
                         . " border_width=%Q, table_padding=%Q, "
-                        . " logo_height=%N, logo_position=%Q, menu_search=%Q, opac_sidebar=%Q "
+                        . " logo_height=%N, logo_position=%Q, menu_search=%Q, opac_sidebar=%Q, opac_home_link=%Q "
                         . "where themeid = %N",
                         $theme->getThemeName(), $theme->getTitleBg(),
                         $theme->getTitleFontFace(), $theme->getTitleFontSize(),
@@ -181,7 +184,7 @@ class ThemeQuery extends Query {
                         $theme->getAlt2LinkColor(),
                         $theme->getAlt2FontBold() ? "Y" : "N",
                         $theme->getBorderColor(), $theme->getBorderWidth(),
-                        $theme->getTablePadding(), $theme->getLogoHeight(), $theme->getLogoPosition(), $theme->getMenuSearch(), $theme->getOpacSidebar(),
+                        $theme->getTablePadding(), $theme->getLogoHeight(), $theme->getLogoPosition(), $theme->getMenuSearch(), $theme->getOpacSidebar(), $theme->getOpacHomeLink(),
                         $theme->getThemeid());
     return $this->_query($sql, "Error updating library look and feel theme.");
   }

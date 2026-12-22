@@ -507,6 +507,8 @@ class UpgradeQuery extends InstallQuery {
       'menu_search' => "CHAR(1) NOT NULL DEFAULT 'Y'",
       // sidebar in the OPAC: Y/N
       'opac_sidebar' => "CHAR(1) NOT NULL DEFAULT 'Y'",
+      // target of the Home link in the OPAC header: staff or opac
+      'opac_home_link' => "VARCHAR(10) NOT NULL DEFAULT 'staff'",
     );
     foreach ($columns as $column => $definition) {
       if (!$this->columnExists($prfx . 'theme', $column)) {
