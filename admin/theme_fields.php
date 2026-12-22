@@ -231,6 +231,18 @@ if (! isset($postVars["titleAlign"])) {
       <br><small><?php echo $loc->getText("adminTheme_MenuSearchHint"); ?></small>
     </td>
   </tr>
+  <tr>
+    <td style="white-space:nowrap;" class="primary">
+      <?php echo $loc->getText("adminTheme_OpacSidebar"); ?>
+    </td>
+    <td colspan="4" valign="top" class="primary">
+      <select name="opacSidebar">
+        <option value="Y"<?php if (($postVars["opacSidebar"] ?? "Y") == "Y") echo " selected"; ?>><?php echo $loc->getText("adminTheme_OpacSidebar_Y"); ?></option>
+        <option value="N"<?php if (($postVars["opacSidebar"] ?? "Y") == "N") echo " selected"; ?>><?php echo $loc->getText("adminTheme_OpacSidebar_N"); ?></option>
+      </select>
+      <br><small><?php echo $loc->getText("adminTheme_OpacSidebarHint"); ?></small>
+    </td>
+  </tr>
 
   <tr>
     <td align="center" colspan="5" class="primary">

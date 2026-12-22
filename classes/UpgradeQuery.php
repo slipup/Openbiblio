@@ -505,6 +505,8 @@ class UpgradeQuery extends InstallQuery {
       'logo_position' => "VARCHAR(10) NOT NULL DEFAULT 'sidebar'",
       // search field above the sidebar menu (searches menu entries only): Y/N
       'menu_search' => "CHAR(1) NOT NULL DEFAULT 'Y'",
+      // sidebar in the OPAC: Y/N
+      'opac_sidebar' => "CHAR(1) NOT NULL DEFAULT 'Y'",
     );
     foreach ($columns as $column => $definition) {
       if (!$this->columnExists($prfx . 'theme', $column)) {

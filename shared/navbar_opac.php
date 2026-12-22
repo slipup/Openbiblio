@@ -1,12 +1,26 @@
 <nav class="main-header navbar navbar-expand navbar-white navbar-light">
     <!-- Left navbar links -->
    <ul class="navbar-nav">
+      <?php if (OBIB_OPAC_SIDEBAR != "N") { ?>
       <li class="nav-item">
         <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
       </li>
+      <?php } ?>
       <li class="nav-item d-none d-sm-inline-block">
         <a href="../home/index.php" class="nav-link">Home</a>
       </li>
+      <?php if (OBIB_OPAC_SIDEBAR == "N") {
+        // Without the sidebar its links are shown here (admin -> Layout)
+      ?>
+      <li class="nav-item">
+        <a href="../opac/index.php" class="nav-link"><i class="fas fa-search mr-1"></i><?php echo $navLoc->getText("catalogSearch"); ?></a>
+      </li>
+      <?php if (OBIB_MBR_ACCOUNT_ONLINE == TRUE && !empty($_SESSION["mbrid"])) { ?>
+      <li class="nav-item">
+        <a href="../opac/mbr_account.php?mbrid=<?php echo HURL($_SESSION["mbrid"]); ?>" class="nav-link"><i class="fas fa-user mr-1"></i><?php echo $navLoc->getText("memberaccount"); ?></a>
+      </li>
+      <?php } ?>
+      <?php } ?>
     </ul>
 
     <h1 class="brand-text font-weight-light" style="margin: auto; font-size: 24px; font-weight: 700; color: <?php echo OBIB_ALT2_BG ?>;">

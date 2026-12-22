@@ -93,7 +93,7 @@ if (OBIB_CHARSET != "") { ?>
 
 
 </head>
-<body class="hold-transition sidebar-mini" 
+<body class="hold-transition <?php echo OBIB_OPAC_SIDEBAR == "N" ? "layout-top-nav" : "sidebar-mini"; ?>" 
   <?php
   if (isset($focus_form_name) && ($focus_form_name != "")) {
     if (preg_match('/^[a-zA-Z0-9_]+$/', $focus_form_name)
@@ -108,8 +108,8 @@ if (OBIB_CHARSET != "") { ?>
   <?php include('navbar_opac.php'); ?>
   <!-- /.navbar -->
 
-  <!-- Main Sidebar Container -->
-  <?php include('sidebar_opac.php'); ?>
+  <!-- Main Sidebar Container (can be switched off: admin -> Layout) -->
+  <?php if (OBIB_OPAC_SIDEBAR != "N") { include('sidebar_opac.php'); } ?>
  
  
   <!-- Content Wrapper. Contains page content -->

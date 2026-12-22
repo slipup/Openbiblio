@@ -66,6 +66,7 @@ class Theme {
   var $_tablePaddingError = "";
   var $_logoHeight = 110;
   var $_logoHeightError = "";
+  var $_opacSidebar = "Y";
   var $_menuSearch = "Y";
   var $_logoPosition = "sidebar";
 
@@ -319,6 +320,9 @@ class Theme {
   function getMenuSearch() {
     return $this->_menuSearch;
   }
+  function getOpacSidebar() {
+    return $this->_opacSidebar;
+  }
   function getLogoHeight() {
     return $this->_logoHeight;
   }
@@ -526,6 +530,11 @@ class Theme {
     // only known values, everything else becomes the default
     $value = trim((string) ($value ?? ''));
     $this->_menuSearch = in_array($value, array("Y", "N"), true) ? $value : "Y";
+  }
+  function setOpacSidebar($value) {
+    // only known values, everything else becomes the default
+    $value = trim((string) ($value ?? ''));
+    $this->_opacSidebar = in_array($value, array("Y", "N"), true) ? $value : "Y";
   }
   function setLogoHeight($value) {
     $this->_logoHeight = trim((string) ($value ?? ''));
