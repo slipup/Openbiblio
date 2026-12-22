@@ -16,11 +16,11 @@ $loc2 = new Localize(OBIB_LOCALE,$tab); // for sidebar menu purposes, named loc2
 
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
-    <a href="<?php echo H(OBIB_OPAC_URL); ?>" class="brand-link">
+    <a href="<?php echo H(OBIB_OPAC_URL); ?>" class="brand-link obib-brand">
         <?php 
 
         if (OBIB_LIBRARY_IMAGE_URL != "") {
-            echo '<img src="' . H(OBIB_LIBRARY_IMAGE_URL) . '" alt="'.OBIB_LIBRARY_NAME.'" class="brand-image img-circle elevation-3" style="opacity: .8">';
+            echo '<img src="' . H(OBIB_LIBRARY_IMAGE_URL) . '" alt="' . H(strip_tags(OBIB_LIBRARY_NAME)) . '" class="brand-image obib-logo">';
         }
 
         ?>

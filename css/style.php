@@ -710,4 +710,41 @@ div.errorbox li { margin-left: 0 }
        width: 98%;
     }
  }
- 
+
+/*********************************************************
+ *  Library logo in the sidebar (shared/sidebar*.php)
+ *  Shown large and centred instead of AdminLTE's 33px circle;
+ *  small again when the sidebar is collapsed.
+ *********************************************************/
+.main-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+.main-sidebar > .brand-link.obib-brand {
+  height: auto;
+  text-align: center;
+  padding: .6rem .5rem;
+  flex: 0 0 auto;
+}
+.main-sidebar > .brand-link.obib-brand .brand-image.obib-logo {
+  float: none;
+  display: inline-block;
+  margin: 0;
+  max-height: 110px;
+  max-width: 100%;
+  opacity: 1;
+  transition: max-height .3s ease-in-out;
+}
+.main-sidebar > .brand-link.obib-brand .brand-text {
+  display: none;
+}
+.main-sidebar > .sidebar {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto !important;
+  overflow-y: auto;
+}
+.sidebar-collapse .main-sidebar:not(:hover) > .brand-link.obib-brand .brand-image.obib-logo {
+  max-height: 33px;
+}
+
