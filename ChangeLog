@@ -1,3 +1,55 @@
+---- 0.8.3a ---- (Layout-Einstellungen / layout settings, Branch security)
+Neue Einstellungen unter Admin → Layout (Abschnitt "Darstellung") für das
+AdminLTE-Layout. Enthält alle Korrekturen aus 0.8.2a.
+
+WICHTIG beim Update:
+* Die Datenbank wird auf Version 0.8.3 gehoben (neue Spalten in der Tabelle
+  theme). Bitte vorher sichern und das Update über install/index.php
+  ausführen. Eine vorhandene install/install.lock von 0.8.2a gibt das Update
+  automatisch frei.
+* Alle neuen Einstellungen starten mit dem bisherigen Verhalten; erst eine
+  Änderung unter Admin → Layout wirkt sich aus.
+
+Layout:
+* Das Bibliothekslogo wird in der Seitenleiste groß und lesbar angezeigt
+  (vorher 33 Pixel, rund beschnitten, halbtransparent).
+* Logo-Höhe einstellbar (16 bis 400 Pixel, Standard 110).
+* Logo-Position: Seitenleiste oder Kopfzeile (links neben dem
+  Bibliotheksnamen).
+* Menüsuche in der Seitenleiste (durchsucht nur das Menü) ausblendbar.
+* Seitenleiste im OPAC ausblendbar; Mediensuche und Benutzerkonto stehen
+  dann in der Kopfzeile.
+* Ziel des Links "Home" im OPAC wählbar: Mitarbeiterbereich (bisher) oder
+  OPAC-Startseite.
+* Das Update auf 0.8.3 überspringt Spalten, die schon vorhanden sind; ein
+  abgebrochenes Update lässt sich daher erneut starten.
+
+--------
+
+New settings under admin → Layout (section "Display") for the AdminLTE
+layout. Includes all fixes from 0.8.2a.
+
+IMPORTANT when updating:
+* The database is upgraded to version 0.8.3 (new columns in table theme).
+  Please make a backup first and run the update via install/index.php. An
+  existing install/install.lock from 0.8.2a releases the update
+  automatically.
+* All new settings start with the previous behaviour; only a change under
+  admin → Layout has an effect.
+
+Layout:
+* The library logo is shown large and readable in the sidebar (before: 33
+  pixels, cropped to a circle, semi-transparent).
+* Logo height adjustable (16 to 400 pixels, default 110).
+* Logo position: sidebar or header (left of the library name).
+* Menu search in the sidebar (searches the menu only) can be hidden.
+* Sidebar in the OPAC can be hidden; media search and member account are
+  then shown in the header.
+* Target of the "Home" link in the OPAC selectable: staff area (previous
+  behaviour) or OPAC home page.
+* The update to 0.8.3 skips columns that already exist, so an interrupted
+  update can be started again.
+
 ---- 0.8.2a ---- (Sicherheitskorrekturen / security fixes, Branch security-fixes)
 Diese Version behebt mehrere Sicherheitslücken und Probleme unter PHP 8.
 
