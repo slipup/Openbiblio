@@ -219,6 +219,18 @@ if (! isset($postVars["titleAlign"])) {
       <br><small><?php echo $loc->getText("adminTheme_LogoPositionHint"); ?></small>
     </td>
   </tr>
+  <tr>
+    <td style="white-space:nowrap;" class="primary">
+      <?php echo $loc->getText("adminTheme_MenuSearch"); ?>
+    </td>
+    <td colspan="4" valign="top" class="primary">
+      <select name="menuSearch">
+        <option value="Y"<?php if (($postVars["menuSearch"] ?? "Y") == "Y") echo " selected"; ?>><?php echo $loc->getText("adminTheme_MenuSearch_Y"); ?></option>
+        <option value="N"<?php if (($postVars["menuSearch"] ?? "Y") == "N") echo " selected"; ?>><?php echo $loc->getText("adminTheme_MenuSearch_N"); ?></option>
+      </select>
+      <br><small><?php echo $loc->getText("adminTheme_MenuSearchHint"); ?></small>
+    </td>
+  </tr>
 
   <tr>
     <td align="center" colspan="5" class="primary">

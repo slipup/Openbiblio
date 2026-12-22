@@ -41,7 +41,8 @@ $loc2 = new Localize(OBIB_LOCALE,$tab); // for sidebar menu purposes, named loc2
         </div>
       </div>
 
-      <!-- SidebarSearch Form -->
+      <!-- SidebarSearch Form (searches the menu entries only; admin -> Layout) -->
+      <?php if (OBIB_MENU_SEARCH == "Y") { ?>
       <div class="form-inline">
         <div class="input-group" data-widget="sidebar-search">
           <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
@@ -52,6 +53,7 @@ $loc2 = new Localize(OBIB_LOCALE,$tab); // for sidebar menu purposes, named loc2
           </div>
         </div>
       </div>
+      <?php } ?>
 
       <!-- Sidebar Menu -->
 	  <nav class="mt-2">

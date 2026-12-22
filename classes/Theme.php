@@ -66,6 +66,7 @@ class Theme {
   var $_tablePaddingError = "";
   var $_logoHeight = 110;
   var $_logoHeightError = "";
+  var $_menuSearch = "Y";
   var $_logoPosition = "sidebar";
 
   /****************************************************************************
@@ -315,6 +316,9 @@ class Theme {
   function getLogoPosition() {
     return $this->_logoPosition;
   }
+  function getMenuSearch() {
+    return $this->_menuSearch;
+  }
   function getLogoHeight() {
     return $this->_logoHeight;
   }
@@ -517,6 +521,11 @@ class Theme {
     // only known values, everything else becomes the default
     $value = trim((string) ($value ?? ''));
     $this->_logoPosition = in_array($value, array("sidebar", "header"), true) ? $value : "sidebar";
+  }
+  function setMenuSearch($value) {
+    // only known values, everything else becomes the default
+    $value = trim((string) ($value ?? ''));
+    $this->_menuSearch = in_array($value, array("Y", "N"), true) ? $value : "Y";
   }
   function setLogoHeight($value) {
     $this->_logoHeight = trim((string) ($value ?? ''));

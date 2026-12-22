@@ -503,6 +503,8 @@ class UpgradeQuery extends InstallQuery {
       'logo_height' => 'SMALLINT NOT NULL DEFAULT 110',
       // where the library logo is shown: sidebar or header
       'logo_position' => "VARCHAR(10) NOT NULL DEFAULT 'sidebar'",
+      // search field above the sidebar menu (searches menu entries only): Y/N
+      'menu_search' => "CHAR(1) NOT NULL DEFAULT 'Y'",
     );
     foreach ($columns as $column => $definition) {
       if (!$this->columnExists($prfx . 'theme', $column)) {

@@ -77,6 +77,7 @@ define("OBIB_BORDER_COLOR", $_POST["borderColor"]);
 define("OBIB_BORDER_WIDTH", $_POST["borderWidth"]);
 define("OBIB_PADDING", $_POST["tablePadding"]);
 define("OBIB_LOGO_HEIGHT", (int) ($_POST["logoHeight"] ?? 110));
+define("OBIB_MENU_SEARCH", in_array($_POST["menuSearch"] ?? "", array("Y", "N"), true) ? $_POST["menuSearch"] : "Y");
 define("OBIB_LOGO_POSITION", in_array($_POST["logoPosition"] ?? "", array("sidebar", "header"), true) ? $_POST["logoPosition"] : "sidebar");
 
 ?>
