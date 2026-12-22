@@ -64,6 +64,8 @@ class Theme {
   var $_borderWidthError = "";
   var $_tablePadding = 1;
   var $_tablePaddingError = "";
+  var $_logoHeight = 110;
+  var $_logoHeightError = "";
 
   /****************************************************************************
    * @return boolean true if data is valid, otherwise false.
@@ -213,6 +215,11 @@ class Theme {
       $valid = false;
       $this->_tablePaddingError = "Table padding must be greater than zero.";
     }
+    if (!ctype_digit((string) $this->_logoHeight)
+        || $this->_logoHeight < 16 || $this->_logoHeight > 400) {
+      $valid = false;
+      $this->_logoHeightError = "Logo height must be a whole number between 16 and 400.";
+    }
 
     return $valid;
   }
@@ -303,6 +310,12 @@ class Theme {
   }
   function getBorderWidth() {
     return $this->_borderWidth;
+  }
+  function getLogoHeight() {
+    return $this->_logoHeight;
+  }
+  function getLogoHeightError() {
+    return $this->_logoHeightError;
   }
   function getTablePadding() {
     return $this->_tablePadding;
@@ -495,6 +508,9 @@ class Theme {
   }
   function setBorderWidth($value) {
     $this->_borderWidth = trim($value ?? '');
+  }
+  function setLogoHeight($value) {
+    $this->_logoHeight = trim((string) ($value ?? ''));
   }
   function setTablePadding($value) {
     $this->_tablePadding = trim($value ?? '');

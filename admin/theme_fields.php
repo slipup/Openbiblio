@@ -194,6 +194,21 @@ if (! isset($postVars["titleAlign"])) {
   </tr>
 
   <tr>
+    <th colspan="5" valign="top" align="left">
+      <?php echo $loc->getText("adminTheme_LayoutSection"); ?>
+    </th>
+  </tr>
+  <tr>
+    <td style="white-space:nowrap;" class="primary">
+      <?php echo $loc->getText("adminTheme_LogoHeight"); ?>
+    </td>
+    <td colspan="4" valign="top" class="primary">
+      <?php printInputText("logoHeight",3,3,$postVars,$pageErrors); ?>px
+      <br><small><?php echo $loc->getText("adminTheme_LogoHeightHint"); ?></small>
+    </td>
+  </tr>
+
+  <tr>
     <td align="center" colspan="5" class="primary">
       <input type="button" onClick="javascript:editTheme()" value="  <?php echo $loc->getText("adminSubmit"); ?>  " class="button">
       <input type="button" onClick="self.location='../admin/theme_list.php'" value="  <?php echo $loc->getText("adminCancel"); ?>  " class="button">

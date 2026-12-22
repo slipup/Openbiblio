@@ -83,6 +83,8 @@
   $_POST["borderWidth"] = $theme->getBorderWidth();
   $theme->setTablePadding($_POST["tablePadding"]);
   $_POST["tablePadding"] = $theme->getTablePadding();
+  $theme->setLogoHeight($_POST["logoHeight"] ?? "");
+  $_POST["logoHeight"] = $theme->getLogoHeight();
 
   if (!$theme->validateData()) {
     $pageErrors["themeName"] = $theme->getThemeNameError();
@@ -109,6 +111,7 @@
     $pageErrors["borderColor"] = $theme->getBorderColorError();
     $pageErrors["borderWidth"] = $theme->getBorderWidthError();
     $pageErrors["tablePadding"] = $theme->getTablePaddingError();
+    $pageErrors["logoHeight"] = $theme->getLogoHeightError();
 
     $_SESSION["postVars"] = $_POST;
     $_SESSION["pageErrors"] = $pageErrors;

@@ -76,6 +76,7 @@ define("OBIB_ALT2_FONT_BOLD", isset($_POST["alt2FontBold"]));
 define("OBIB_BORDER_COLOR", $_POST["borderColor"]);
 define("OBIB_BORDER_WIDTH", $_POST["borderWidth"]);
 define("OBIB_PADDING", $_POST["tablePadding"]);
+define("OBIB_LOGO_HEIGHT", (int) ($_POST["logoHeight"] ?? 110));
 
 ?>
 

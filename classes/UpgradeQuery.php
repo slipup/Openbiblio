@@ -68,7 +68,8 @@ class UpgradeQuery extends InstallQuery {
       '0.6.0' => '_upgrade060_e',
       '0.7.0' => '_upgrade071_e',
       '0.7.1' => '_upgrade081_e',
-      '0.8.1' => '_upgrade082_e'
+      '0.8.1' => '_upgrade082_e',
+      '0.8.2' => '_upgrade083_e'
     );    
     $tmpPrfx = "obiblio_upgrade_";
     # FIXME - translate upgrade messages
@@ -487,6 +488,26 @@ class UpgradeQuery extends InstallQuery {
       }
     }
     $this->exec('UPDATE ' . $prfx . 'settings SET version = "0.8.2"');
+    $notices = array();
+    return array($notices, NULL);
+  }
+
+  /* Upgrade 0.8.2 to 0.8.3
+   * Layout settings per theme (admin -> Layout) for the AdminLTE design.
+   * Every column is only added if it is missing, so an interrupted
+   * update can simply be started again.
+   */
+  function _upgrade083_e($prfx, $tmpPrfx) {
+    $columns = array(
+      // height of the library logo in pixels
+      'logo_height' => 'SMALLINT NOT NULL DEFAULT 110',
+    );
+    foreach ($columns as $column => $definition) {
+      if (!$this->columnExists($prfx . 'theme', $column)) {
+        $this->exec('ALTER TABLE ' . $prfx . 'theme ADD ' . $column . ' ' . $definition);
+      }
+    }
+    $this->exec('UPDATE ' . $prfx . 'settings SET version = "0.8.3"');
     $notices = array();
     return array($notices, NULL);
   }

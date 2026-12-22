@@ -80,6 +80,10 @@ class ThemeQuery extends Query {
     $theme->setBorderColor($array["border_color"]);
     $theme->setBorderWidth($array["border_width"]);
     $theme->setTablePadding($array["table_padding"]);
+    // Layout settings since database version 0.8.3
+    if (isset($array["logo_height"])) {
+      $theme->setLogoHeight($array["logo_height"]);
+    }
 
     return $theme;
   }
@@ -92,10 +96,22 @@ class ThemeQuery extends Query {
    ****************************************************************************
    */
   function insert($theme) {
-    $sql = $this->mkSQL("insert into theme "
-                        . "values (null, %Q, %Q, %Q, %N, %Q, %Q, %Q, %Q, %Q, "
+    // Column names are listed explicitly, so that columns added later
+    // (layout settings since 0.8.3) do not break the insert.
+    $sql = $this->mkSQL("insert into theme (theme_name, title_bg, "
+                        . "title_font_face, title_font_size, title_font_bold, "
+                        . "title_font_color, title_align, primary_bg, "
+                        . "primary_font_face, primary_font_size, "
+                        . "primary_font_color, primary_link_color, "
+                        . "primary_error_color, alt1_bg, alt1_font_face, "
+                        . "alt1_font_size, alt1_font_color, alt1_link_color, "
+                        . "alt2_bg, alt2_font_face, alt2_font_size, "
+                        . "alt2_font_color, alt2_link_color, alt2_font_bold, "
+                        . "border_color, border_width, table_padding, "
+                        . "logo_height) "
+                        . "values (%Q, %Q, %Q, %N, %Q, %Q, %Q, %Q, %Q, "
                         . " %N, %Q, %Q, %Q, %Q, %Q, %N, %Q, %Q, %Q, %Q, %N, "
-                        . " %Q, %Q, %Q, %Q, %N, %N) ",
+                        . " %Q, %Q, %Q, %Q, %N, %N, %N) ",
                         $theme->getThemeName(), $theme->getTitleBg(),
                         $theme->getTitleFontFace(), $theme->getTitleFontSize(),
                         $theme->getTitleFontBold() ? "Y" : "N",
@@ -111,7 +127,7 @@ class ThemeQuery extends Query {
                         $theme->getAlt2LinkColor(),
                         $theme->getAlt2FontBold() ? "Y" : "N",
                         $theme->getBorderColor(), $theme->getBorderWidth(),
-                        $theme->getTablePadding());
+                        $theme->getTablePadding(), $theme->getLogoHeight());
 
     return $this->_query($sql, "Error inserting new library look and feel theme.");
   }
@@ -137,7 +153,8 @@ class ThemeQuery extends Query {
                         . " alt2_font_face=%Q, alt2_font_size=%N, "
                         . " alt2_font_color=%Q, alt2_link_color=%Q, "
                         . " alt2_font_bold=%Q, border_color=%Q, "
-                        . " border_width=%Q, table_padding=%Q "
+                        . " border_width=%Q, table_padding=%Q, "
+                        . " logo_height=%N "
                         . "where themeid = %N",
                         $theme->getThemeName(), $theme->getTitleBg(),
                         $theme->getTitleFontFace(), $theme->getTitleFontSize(),
@@ -155,7 +172,8 @@ class ThemeQuery extends Query {
                         $theme->getAlt2LinkColor(),
                         $theme->getAlt2FontBold() ? "Y" : "N",
                         $theme->getBorderColor(), $theme->getBorderWidth(),
-                        $theme->getTablePadding(), $theme->getThemeid());
+                        $theme->getTablePadding(), $theme->getLogoHeight(),
+                        $theme->getThemeid());
     return $this->_query($sql, "Error updating library look and feel theme.");
   }
 

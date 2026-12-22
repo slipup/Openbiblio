@@ -713,8 +713,9 @@ div.errorbox li { margin-left: 0 }
 
 /*********************************************************
  *  Library logo in the sidebar (shared/sidebar*.php)
- *  Shown large and centred instead of AdminLTE's 33px circle;
- *  small again when the sidebar is collapsed.
+ *  Shown large and centred instead of AdminLTE's 33px circle
+ *  (height: admin -> Layout); small again when the sidebar is
+ *  collapsed.
  *********************************************************/
 .main-sidebar {
   display: flex;
@@ -730,7 +731,7 @@ div.errorbox li { margin-left: 0 }
   float: none;
   display: inline-block;
   margin: 0;
-  max-height: 110px;
+  max-height: <?php echo defined('OBIB_LOGO_HEIGHT') ? (int) OBIB_LOGO_HEIGHT : 110; ?>px;
   max-width: 100%;
   opacity: 1;
   transition: max-height .3s ease-in-out;
