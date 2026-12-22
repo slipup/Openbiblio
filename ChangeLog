@@ -9,6 +9,10 @@ WICHTIG beim Update:
   automatisch frei.
 * Alle neuen Einstellungen starten mit dem bisherigen Verhalten; erst eine
   Änderung unter Admin → Layout wirkt sich aus.
+* OBIB_UPGRADE_KEY und OBIB_SHOW_ERROR_DETAILS gehören jetzt in
+  database_constants.php (nicht mehr in shared/global_constants.php). Bitte
+  den eigenen Schlüssel dort eintragen. shared/global_constants.php kann
+  danach bei jedem Update einfach ersetzt werden.
 
 Layout:
 * Das Bibliothekslogo wird in der Seitenleiste groß und lesbar angezeigt
@@ -36,6 +40,10 @@ IMPORTANT when updating:
   automatically.
 * All new settings start with the previous behaviour; only a change under
   admin → Layout has an effect.
+* OBIB_UPGRADE_KEY and OBIB_SHOW_ERROR_DETAILS now belong in
+  database_constants.php (no longer in shared/global_constants.php). Please
+  set your own key there. shared/global_constants.php can then simply be
+  replaced on every update.
 
 Layout:
 * The library logo is shown large and readable in the sidebar (before: 33
